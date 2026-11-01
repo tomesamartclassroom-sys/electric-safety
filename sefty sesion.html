@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>สื่อการสอนเชิงโต้ตอบ: ความปลอดภัยทางไฟฟ้าเบื้องต้น (วสท. / IEC 60479-1)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Sarabun & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Prompt', 'sans-serif'],
+                        body: ['Sarabun', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060B16',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        safety: {
+                            amber: '#F59E0B',
+                            red: '#EF4444',
+                            green: '#10B981',
+                            blue: '#38BDF8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #0F172A;
+            color: #F8FAFC;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Prompt', sans-serif;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+        /* Hazard Stripe Border */
+        .hazard-stripe {
+            background: repeating-linear-gradient(
+                -45deg,
+                #F59E0B,
+                #F59E0B 10px,
+                #1E293B 10px,
+                #1E293B 20px
+            );
+        }
+        /* Animated Current Dots */
+        @keyframes flowAnimation {
+            to {
+                stroke-dashoffset: -24;
+            }
+        }
+        .current-flow-fast {
+            stroke-dasharray: 6 6;
+            animation: flowAnimation 0.35s linear infinite;
+        }
+        .current-flow-slow {
+            stroke-dasharray: 6 6;
+            animation: flowAnimation 1.2s linear infinite;
+        }
+        /* Custom Scrollbar for horizontal pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes heartFibrillation {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.12) rotate(-4deg); }
+            50% { transform: scale(0.95) rotate(4deg); }
+            75% { transform: scale(1.08) rotate(-3deg); }
+        }
+        .animate-vfib {
+            animation: heartFibrillation 0.18s infinite;
+        }
+        @keyframes pulseNormal {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+        .animate-heartbeat {
+            animation: pulseNormal 0.85s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950 pb-24 lg:pb-12">
+
+    <!-- Top Hazard Bar -->
+    <div class="h-1.5 w-full hazard-stripe sticky top-0 z-50"></div>
+
+    <!-- Top Sticky App Header -->
+    <header class="sticky top-1.5 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-4 py-3 shadow-lg">
+        <div class="max-w-7xl mx-auto flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-amber-400 shadow-inner">
+                        <i class="ph-fill ph-lightning text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-[11px] font-mono-tech uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold">วสท. / IEC 60479-1</span>
+                            <span class="text-xs text-slate-400 hidden sm:inline">ระดับมัธยมศึกษา</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold text-white leading-tight font-heading">ความปลอดภัยทางไฟฟ้าเบื้องต้น</h1>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Pill -->
+                <div class="flex items-center gap-3 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl">
+                    <div class="text-right">
+                        <div class="text-[11px] text-slate-400 font-heading">ความก้าวหน้า</div>
+                        <div id="progressText" class="text-sm font-mono-tech font-bold text-emerald-400">12% (1/8)</div>
+                    </div>
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                        <i class="ph-bold ph-chart-Donut text-xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar Track -->
+            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div id="progressBar" class="bg-gradient-to-r from-amber-500 to-emerald-500 h-full transition-all duration-500 rounded-full" style="width: 12.5%"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="max-w-7xl w-full mx-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 px-4 pt-5">
+
+        <!-- Desktop Left Sidebar Navigation (Hidden on Mobile, replaced by Sticky Bottom Bar & Horizontal Pill Bar) -->
+        <aside class="lg:col-span-3 hidden lg:block">
+            <div class="sticky top-28 bg-slate-800/70 border border-slate-700/80 rounded-2xl p-4 space-y-1.5 shadow-xl">
+                <div class="text-xs font-heading font-semibold uppercase tracking-wider text-slate-400 px-2 pb-2 border-b border-slate-700/80 flex items-center justify-between">
+                    <span>สารบัญโมดูลการเรียนรู้</span>
+                    <i class="ph ph-list-numbers text-base text-amber-400"></i>
+                </div>
+                <div id="desktopNavList" class="space-y-1 pt-1">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Mobile Horizontal Module Selector -->
+        <div class="lg:hidden -mx-4 px-4 overflow-x-auto no-scrollbar">
+            <div id="mobileTopPills" class="flex items-center gap-2 pb-1">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+
+        <!-- Main Interactive Module Container -->
+        <main class="lg:col-span-9 space-y-6">
+
+            <!-- ==========================================
+                 MODULE 0: บทนำ สถิติอุบัติเหตุและกรณีศึกษาจากข่าวจริง
+                 ========================================== -->
+            <section id="module-0" class="module-section space-y-6">
+                <!-- Module Banner -->
+                <div class="bg-gradient-to-br from-slate-800 via-slate-800/95 to-amber-950/30 border border-amber-500/40 rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 text-xs font-heading font-semibold bg-amber-500 text-slate-950 rounded-md">บทนำ (Introduction)</span>
+                        <span class="text-xs text-amber-300 font-mono-tech"><i class="ph-fill ph-warning-octagon mr-1"></i>Engineering Case Studies</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold font-heading text-white mb-2">สถิติอุบัติเหตุทางไฟฟ้า และวิเคราะห์กรณีศึกษาจากข่าวจริง</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        ในแต่ละปี ประเทศไทยมีผู้เสียชีวิตและบาดเจ็บสาหัสจากกระแสไฟฟ้าดูดหลายร้อยราย โดยส่วนใหญ่มักเกิดจาก <strong class="text-amber-400">"ความเข้าใจผิดทางวิศวกรรม"</strong> เช่น คิดว่าเบรกเกอร์ธรรมดาช่วยกันไฟดูดได้ หรือการติดตั้งเครื่องใช้ไฟฟ้าโดยไม่มีสายดิน
+                    </p>
+                </div>
+
+                <!-- Statistical Breakdown -->
+                <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-5 shadow-lg space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                        <div>
+                            <h3 class="text-lg font-heading font-bold text-white flex items-center gap-2">
+                                <i class="ph-fill ph-chart-bar text-amber-400 text-xl"></i>
+                                สถิติสาเหตุหลักของการถูกไฟฟ้าดูดเสียชีวิตในชีวิตประจำวัน
+                            </h3>
+                            <p class="text-xs text-slate-400">ข้อมูลจำแนกตามลักษณะจุดเกิดเหตุที่พบบ่อยในข่าวและรายงานความปลอดภัย</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-slate-900/70 border border-slate-700/80 p-4 rounded-xl space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-heading font-semibold text-red-400">1. เครื่องทำน้ำอุ่น / ตู้กดน้ำไม่มีสายดิน</span>
+                                <span class="font-mono-tech text-sm font-bold text-red-400">38%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-red-500 h-full rounded-full" style="width: 38%"></div>
+                            </div>
+                            <p class="text-xs text-slate-300">เกิดไฟรั่วที่โครงโลหะหรือหม้อต้ม ขณะร่างกายเปียกน้ำความต้านทานต่ำมาก (<span class="font-mono-tech text-amber-300">~800 Ω</span>)</p>
+                        </div>
+
+                        <div class="bg-slate-900/70 border border-slate-700/80 p-4 rounded-xl space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-heading font-semibold text-amber-400">2. สายไฟชำรุด / ปลั๊กพ่วงไม่ได้มาตรฐาน</span>
+                                <span class="font-mono-tech text-sm font-bold text-amber-400">29%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-amber-500 h-full rounded-full" style="width: 29%"></div>
+                            </div>
+                            <p class="text-xs text-slate-300">ฉนวนสายไฟฉีกขาดเห็นทองแดง หรือใช้อะแดปเตอร์ชาร์จไฟราคาถูกที่ไฟ <span class="font-mono-tech text-amber-300">230V AC</span> รั่วข้ามฝั่ง</p>
+                        </div>
+
+                        <div class="bg-slate-900/70 border border-slate-700/80 p-4 rounded-xl space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-heading font-semibold text-sky-400">3. ซ่อมไฟเองโดยไม่ปลดเมนเบรกเกอร์</span>
+                                <span class="font-mono-tech text-sm font-bold text-sky-400">21%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-sky-500 h-full rounded-full" style="width: 21%"></div>
+                            </div>
+                            <p class="text-xs text-slate-300">ปิดเฉพาะสวิตช์ผนังซึ่งช่างต่อผิดไปตัดสาย N ทำให้สาย L ยังมีไฟ <span class="font-mono-tech text-amber-300">230V</span> ค้างอยู่ที่โคมไฟ</p>
+                        </div>
+
+                        <div class="bg-slate-900/70 border border-slate-700/80 p-4 rounded-xl space-y-2">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm font-heading font-semibold text-purple-400">4. น้ำท่วมขังสัมผัสเสาไฟส่องสว่าง/ป้ายโฆษณา</span>
+                                <span class="font-mono-tech text-sm font-bold text-purple-400">12%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-purple-500 h-full rounded-full" style="width: 12%"></div>
+                            </div>
+                            <p class="text-xs text-slate-300">น้ำที่ท่วมขังกลายเป็นตัวนำแพร่กระจายแรงดันไฟฟ้า (Voltage Gradient) รอบเสาไฟที่ไฟรั่ว</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive News Case Cards -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-heading font-bold text-white flex items-center gap-2">
+                            <i class="ph-fill ph-newspaper-clipping text-amber-400 text-xl"></i>
+                            กิจกรรมวิเคราะห์ข่าวจริง: "พลาดตรงไหนในทางวิศวกรรม?"
+                        </h3>
+                        <span class="text-xs bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-full font-heading">แตะที่การ์ดเพื่อดูเฉลยกลไกฟิสิกส์</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Case 1 -->
+                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 flex flex-col justify-between hover:border-amber-500/60 transition-all">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-mono-tech bg-red-500/20 text-red-300 border border-red-500/30 px-2.5 py-0.5 rounded-md font-semibold">CASE #01 : ตู้กดน้ำดื่มในโรงเรียน</span>
+                                    <i class="ph-fill ph-drop text-sky-400 text-xl"></i>
+                                </div>
+                                <h4 class="font-heading font-bold text-base text-white">นักเรียนเดินลุยฝนมาดื่มน้ำที่ตู้สแตนเลส ถูกไฟดูดหมดสติ ทั้งที่ตู้ไฟมีเบรกเกอร์ MCB 16A</h4>
+                                <p class="text-sm text-slate-300">จากข่าวพบว่าสายไฟภายในตู้กดน้ำฉนวนถลอกและแตะกับโครงตู้สแตนเลส แต่ทำไมเบรกเกอร์ MCB 16A ในอาคารจึงไม่ยอมตัดไฟ?</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-700/80">
+                                <button onclick="toggleCaseAnswer(1)" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-heading text-sm font-semibold flex items-center justify-center gap-2 transition">
+                                    <i class="ph-bold ph-magnifying-glass"></i> วิเคราะห์สาเหตุทางวิศวกรรม
+                                </button>
+                                <div id="case-ans-1" class="hidden mt-3 p-3.5 rounded-xl bg-slate-900 border border-amber-500/40 text-xs sm:text-sm text-slate-200 space-y-1.5">
+                                    <div class="font-heading font-bold text-amber-400">เฉลยกลไกทางฟิสิกส์และวิศวกรรม:</div>
+                                    <p>1. <strong>ไม่มีสายดิน (PE):</strong> โครงสแตนเลสจึงมีแรงดันไฟฟ้า <span class="font-mono-tech text-red-400">230 V</span> ค้างอยู่ตลอดเวลา</p>
+                                    <p>2. <strong>MCB 16A ไม่กันไฟดูดคน:</strong> ร่างกายนักเรียนที่เปียกฝนมีความต้านทานราว <span class="font-mono-tech text-amber-300">1,000 Ω</span> กระแสไหลผ่านตัวนักเรียน <span class="font-mono-tech text-red-400">I = 230/1000 = 0.23 A (230 mA)</span> ซึ่งทำให้หัวใจหยุดเต้นทันที แต่เบรกเกอร์ 16A จะตัดก็ต่อเมื่อกระแสเกิน <span class="font-mono-tech">16,000 mA</span> เท่านั้น! กรณีนี้ต้องติด <strong>RCD (30 mA)</strong> และ<strong>สายดิน</strong></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Case 2 -->
+                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 flex flex-col justify-between hover:border-amber-500/60 transition-all">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-mono-tech bg-red-500/20 text-red-300 border border-red-500/30 px-2.5 py-0.5 rounded-md font-semibold">CASE #02 : เครื่องทำน้ำอุ่นไฟรั่ว</span>
+                                    <i class="ph-fill ph-shower text-sky-400 text-xl"></i>
+                                </div>
+                                <h4 class="font-heading font-bold text-base text-white">อาบน้ำในห้องน้ำ ช่างไม่ได้เดินสายดินไว้ และปุ่ม ELCB เสียขาดการทดสอบ</h4>
+                                <p class="text-sm text-slate-300">ทำไมอุบัติเหตุในห้องน้ำจึงมีอัตราการเสียชีวิตสูงถึงเกือบ 100% แม้สัมผัสกระแสไฟเพียงไม่กี่วินาที?</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-700/80">
+                                <button onclick="toggleCaseAnswer(2)" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-heading text-sm font-semibold flex items-center justify-center gap-2 transition">
+                                    <i class="ph-bold ph-magnifying-glass"></i> วิเคราะห์สาเหตุทางวิศวกรรม
+                                </button>
+                                <div id="case-ans-2" class="hidden mt-3 p-3.5 rounded-xl bg-slate-900 border border-amber-500/40 text-xs sm:text-sm text-slate-200 space-y-1.5">
+                                    <div class="font-heading font-bold text-amber-400">เฉลยกลไกทางฟิสิกส์และวิศวกรรม:</div>
+                                    <p>1. <strong>ความต้านทานร่างกายลดฮวบ:</strong> ขณะอาบน้ำ ผิวหนังเปียกชุ่มและยืนเท้าเปล่าบนพื้นเปียก ค่า <span class="font-mono-tech text-amber-300">R</span> ลดจาก <span class="font-mono-tech">100,000 Ω</span> เหลือเพียง <span class="font-mono-tech text-red-400">500 - 800 Ω</span></p>
+                                    <p>2. <strong>กล้ามเนื้อเกร็งค้าง (Let-go threshold):</strong> กระแสกว่า <span class="font-mono-tech text-red-400">280 mA</span> พุ่งผ่านมือที่จับฝักบัวลงสู่เท้า ทำให้กล้ามเนื้อมือหดเกร็งกำฝักบัวแน่นปล่อยไม่ได้ และเกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) ทันที</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Case 3 -->
+                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 flex flex-col justify-between hover:border-amber-500/60 transition-all">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-mono-tech bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-md font-semibold">CASE #03 : ชาร์จมือถือไปเล่นไป</span>
+                                    <i class="ph-fill ph-device-mobile-charging text-amber-400 text-xl"></i>
+                                </div>
+                                <h4 class="font-heading font-bold text-base text-white">เสียบชาร์จโทรศัพท์ด้วยหัวชาร์จปลอมราคาถูก และสายชาร์จฉนวนขาดขณะนอนเหงื่อออก</h4>
+                                <p class="text-sm text-slate-300">ปกติแบตเตอรี่มือถือใช้ไฟแค่ 5V DC ซึ่งปลอดภัยมาก แล้วทำไมถึงดูดคนเสียชีวิตได้?</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-700/80">
+                                <button onclick="toggleCaseAnswer(3)" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-heading text-sm font-semibold flex items-center justify-center gap-2 transition">
+                                    <i class="ph-bold ph-magnifying-glass"></i> วิเคราะห์สาเหตุทางวิศวกรรม
+                                </button>
+                                <div id="case-ans-3" class="hidden mt-3 p-3.5 rounded-xl bg-slate-900 border border-amber-500/40 text-xs sm:text-sm text-slate-200 space-y-1.5">
+                                    <div class="font-heading font-bold text-amber-400">เฉลยกลไกทางฟิสิกส์และวิศวกรรม:</div>
+                                    <p>1. <strong>การล้มเหลวของฉนวนหม้อแปลง (Isolation Failure):</strong> อะแดปเตอร์ปลอมที่ไม่ได้มาตรฐาน มอก. ไม่มีระยะห่างฉนวน (Creepage/Clearance) ที่ปลอดภัยระหว่างฝั่งไฟบ้าน <span class="font-mono-tech text-red-400">230V AC</span> กับฝั่งขาออก <span class="font-mono-tech text-emerald-400">5V DC</span></p>
+                                    <p>2. เมื่อหม้อแปลงภายในช็อต แรงดัน <span class="font-mono-tech text-red-400">230V AC</span> จึงทะลุผ่านสายชาร์จเข้าสู่ตัวเครื่องโลหะหรือรอยสายถลอกไหลเข้าสู่ร่างกายผู้ใช้งานโดยตรง</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Case 4 -->
+                        <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 flex flex-col justify-between hover:border-amber-500/60 transition-all">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-mono-tech bg-sky-500/20 text-sky-300 border border-sky-500/30 px-2.5 py-0.5 rounded-md font-semibold">CASE #04 : เปลี่ยนหลอดไฟโดยปิดแค่สวิตช์</span>
+                                    <i class="ph-fill ph-lightbulb-filament text-amber-400 text-xl"></i>
+                                </div>
+                                <h4 class="font-heading font-bold text-base text-white">กดปิดสวิตช์ไฟข้างฝาแล้วขึ้นบันไดไปซ่อมขั้วหลอดไฟ แต่กลับถูกไฟ 230V ดูดตกลงมา</h4>
+                                <p class="text-sm text-slate-300">ทำไมหลอดไฟที่ดับสนิทแล้วเพราะกดปิดสวิตช์ ถึงยังมีแรงดันไฟฟ้า 230V รอทำอันตรายอยู่?</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-700/80">
+                                <button onclick="toggleCaseAnswer(4)" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-heading text-sm font-semibold flex items-center justify-center gap-2 transition">
+                                    <i class="ph-bold ph-magnifying-glass"></i> วิเคราะห์สาเหตุทางวิศวกรรม
+                                </button>
+                                <div id="case-ans-4" class="hidden mt-3 p-3.5 rounded-xl bg-slate-900 border border-amber-500/40 text-xs sm:text-sm text-slate-200 space-y-1.5">
+                                    <div class="font-heading font-bold text-amber-400">เฉลยกลไกทางฟิสิกส์และวิศวกรรม:</div>
+                                    <p>1. <strong>การเดินสายสวิตช์สลับเส้น:</strong> ตามมาตรฐานสวิตช์ต้องตัดที่สายมีไฟ (<strong>Line - L</strong>) แต่บ้านหลายหลังต่อผิดโดยเอาสวิตช์ไปตัดสายนิวทรัล (<strong>Neutral - N</strong>)</p>
+                                    <p>2. เมื่อปิดสวิตช์ วงจรไม่ครบหลอดจึงดับ แต่<strong>สาย L ยังแช่ไฟ 230V ค้างอยู่ที่ขั้วหลอดไฟ</strong> เมื่อมือไปแตะและร่างกายสัมผัสโครงฝ้าหรือบันไดจึงครบวงจรลงดินทันที!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 MODULE 1: กลไกการเกิดอันตรายและสรีรวิทยา (IEC 60479-1)
+                 ========================================== -->
+            <section id="module-1" class="module-section hidden space-y-6">
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <span class="px-2.5 py-0.5 text-xs font-heading font-semibold bg-sky-500 text-slate-950 rounded-md">บทที่ 1 (Module 1)</span>
+                    <h2 class="text-xl sm:text-2xl font-bold font-heading text-white mt-2 mb-2">กลไกการเกิดอันตรายจากกระแสไฟฟ้าและผลกระทบต่อสรีรวิทยา</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        ความเข้าใจผิดที่พบบ่อยคือ <em>"แรงดันไฟฟ้า (Voltage) สูง คือสิ่งที่ฆ่าชีวิต"</em> แต่ในทางวิศวกรรมไฟฟ้า <strong>ปริมาณกระแสไฟฟ้าที่ไหลผ่านร่างกาย (Current: mA)</strong> และ <strong>ระยะเวลาที่สัมผัส</strong> คือตัวแปรหลักที่ทำลายระบบประสาทและกล้ามเนื้อหัวใจ โดยเป็นไปตามกฎของโอห์ม:
+                    </p>
+                    <div class="my-4 p-4 rounded-xl bg-slate-900 border border-slate-700 flex flex-col sm:flex-row items-center justify-around gap-4">
+                        <div class="text-center">
+                            <div class="text-xs text-slate-400 font-heading mb-1">สมการกฎของโอห์ม (Ohm's Law)</div>
+                            <div class="text-2xl sm:text-3xl font-mono-tech font-bold text-amber-400">I = V / R</div>
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-300 space-y-1 border-l-2 border-amber-500 pl-3">
+                            <div><strong class="font-mono-tech text-amber-300">I</strong> = กระแสไฟฟ้าที่ไหลผ่านร่างกาย (แอมแปร์ A หรือ มิลลิแอมแปร์ mA)</div>
+                            <div><strong class="font-mono-tech text-sky-300">V</strong> = แรงดันไฟฟ้าที่สัมผัส (ไฟบ้านประเทศไทย = <span class="font-mono-tech">230 V, 50 Hz</span>)</div>
+                            <div><strong class="font-mono-tech text-emerald-300">R</strong> = ความต้านทานของร่างกายมนุษย์ ณ ขณะนั้น (โอห์ม <span class="font-mono-tech">Ω</span>)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Body Resistance Calculator -->
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700 pb-3">
+                        <div>
+                            <h3 class="text-lg font-heading font-bold text-white flex items-center gap-2">
+                                <i class="ph-fill ph-sliders-horizontal text-amber-400"></i>
+                                สำรวจความต้านทานของร่างกายมนุษย์และผลกระทบตามมาตรฐาน IEC 60479-1
+                            </h3>
+                            <p class="text-xs text-slate-400">ทดลองเลือกสภาพผิวหนังหรือเลื่อนปรับค่าความต้านทานเมื่อสัมผัสไฟบ้าน 230 V AC</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Condition Buttons -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <button onclick="setMod1Resistance(300000)" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-700/80 border border-slate-700 text-left transition group">
+                            <div class="text-xs text-emerald-400 font-heading font-semibold">ผิวแห้งสนิท + รองเท้าบูทยาง</div>
+                            <div class="text-base font-mono-tech font-bold text-white mt-0.5">300,000 Ω</div>
+                        </button>
+                        <button onclick="setMod1Resistance(50000)" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-700/80 border border-slate-700 text-left transition group">
+                            <div class="text-xs text-sky-400 font-heading font-semibold">ผิวหนังแห้งปกติ</div>
+                            <div class="text-base font-mono-tech font-bold text-white mt-0.5">50,000 Ω</div>
+                        </button>
+                        <button onclick="setMod1Resistance(10000)" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-700/80 border border-slate-700 text-left transition group">
+                            <div class="text-xs text-amber-400 font-heading font-semibold">ผิวชื้นเหงื่อ</div>
+                            <div class="text-base font-mono-tech font-bold text-white mt-0.5">10,000 Ω</div>
+                        </button>
+                        <button onclick="setMod1Resistance(1000)" class="p-3 rounded-xl bg-slate-900 hover:bg-slate-700/80 border border-red-500/40 text-left transition group">
+                            <div class="text-xs text-red-400 font-heading font-semibold">ตัวเปียกน้ำ / มีบาดแผล</div>
+                            <div class="text-base font-mono-tech font-bold text-white mt-0.5">1,000 Ω</div>
+                        </button>
+                    </div>
+
+                    <!-- Slider -->
+                    <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-700 space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label for="mod1RSlider" class="text-sm font-heading text-slate-300">ปรับค่าความต้านทานร่างกาย (<span class="font-mono-tech">R</span>):</label>
+                            <span id="mod1RDisplay" class="font-mono-tech text-lg font-bold text-emerald-400">1,000 Ω</span>
+                        </div>
+                        <input id="mod1RSlider" type="range" min="500" max="300000" step="500" value="1000" oninput="updateMod1Calc()" class="w-full accent-amber-500 h-2.5 bg-slate-700 rounded-lg cursor-pointer">
+                        <div class="flex justify-between text-[11px] font-mono-tech text-slate-400">
+                            <span>500 Ω (ตัวเปียกชุ่มน้ำ)</span>
+                            <span>150,000 Ω (ผิวแห้ง)</span>
+                            <span>300,000 Ω (ผิวแห้ง+ฉนวน)</span>
+                        </div>
+                    </div>
+
+                    <!-- Output Readout Card -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center bg-slate-900 p-4 sm:p-5 rounded-2xl border border-slate-700">
+                        <div class="md:col-span-5 space-y-1 text-center md:text-left border-b md:border-b-0 md:border-r border-slate-800 pb-4 md:pb-0 md:pr-4">
+                            <div class="text-xs text-slate-400 font-heading">กระแสไฟฟ้าไหลผ่านร่างกาย (ที่ 230 V)</div>
+                            <div id="mod1CurrentValue" class="text-3xl sm:text-4xl font-mono-tech font-bold text-red-400">230.00 mA</div>
+                            <div id="mod1EquationText" class="text-xs font-mono-tech text-slate-400">I = 230 V / 1,000 Ω = 0.230 A</div>
+                        </div>
+                        <div class="md:col-span-7 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-heading uppercase text-slate-400">ผลกระทบทางสรีรวิทยา (IEC 60479-1):</span>
+                                <span id="mod1DangerBadge" class="px-2.5 py-0.5 rounded-full text-xs font-heading font-bold bg-red-500/20 text-red-400 border border-red-500/40">เสียชีวิตภายในไม่กี่วินาที</span>
+                            </div>
+                            <p id="mod1PhysiologyDesc" class="text-sm sm:text-base font-medium text-white">
+                                เกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) หัวใจหยุดสูบฉีดเลือด เนื้อเยื่อและอวัยวะภายในไหม้เกรียม
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- IEC 60479-1 Reference Table -->
+                    <div class="overflow-x-auto rounded-xl border border-slate-700">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-900 text-slate-300 font-heading border-b border-slate-700">
+                                    <th class="p-3">กระแสไฟฟ้า AC 50Hz (mA)</th>
+                                    <th class="p-3">ผลกระทบต่อร่างกายมนุษย์</th>
+                                    <th class="p-3">ระดับอันตราย</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-700/70 bg-slate-800/50">
+                                <tr>
+                                    <td class="p-3 font-mono-tech font-bold text-emerald-400 whitespace-nowrap">0.5 – 2 mA</td>
+                                    <td class="p-3">เริ่มรับรู้ถึงกระแสไฟฟ้า รู้สึกซ่าๆ บริเวณที่สัมผัส (Threshold of Perception)</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs">ปลอดภัย</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-mono-tech font-bold text-sky-400 whitespace-nowrap">5 – 10 mA</td>
+                                    <td class="p-3">กล้ามเนื้อกระตุกและเจ็บปวด แต่ยังสะบัดมือหลุดออกเองได้ (Let-go Current)</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-xs">เริ่มมีอันตราย</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-mono-tech font-bold text-amber-400 whitespace-nowrap">10 – 30 mA</td>
+                                    <td class="p-3">กล้ามเนื้อหดเกร็งรุนแรงจน<strong>ไม่สามารถปล่อยมือจากสายไฟได้</strong> หายใจเริ่มติดขัด</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs">อันตรายสูง</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-mono-tech font-bold text-orange-400 whitespace-nowrap">30 – 75 mA</td>
+                                    <td class="p-3">กะบังลมเป็นอัมพาต หยุดหายใจ หัวใจเต้นผิดจังหวะ (<strong>30 mA คือพิกัดตัดของเครื่อง RCD</strong>)</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 text-xs">วิกฤต</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-mono-tech font-bold text-red-400 whitespace-nowrap">&gt; 100 mA</td>
+                                    <td class="p-3"><strong>หัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation)</strong> หัวใจหยุดสูบฉีดโลหิต ผิวหนังไหม้</td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-red-500/20 text-red-300 text-xs font-bold">เสียชีวิต</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 MODULE 2: มาตรฐานสายไฟฟ้าและอุปกรณ์ป้องกัน (มอก. 11-2553)
+                 ========================================== -->
+            <section id="module-2" class="module-section hidden space-y-6">
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <span class="px-2.5 py-0.5 text-xs font-heading font-semibold bg-amber-500 text-slate-950 rounded-md">บทที่ 2 (Module 2)</span>
+                    <h2 class="text-xl sm:text-2xl font-bold font-heading text-white mt-2 mb-2">มาตรฐานสายไฟฟ้า (มอก. 11-2553) และอุปกรณ์ป้องกันทางวิศวกรรม</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        การแยกแยะรหัสสีของสายไฟฟ้าตามมาตรฐานผลิตภัณฑ์อุตสาหกรรม <strong>มอก. 11-2553</strong> และความเข้าใจที่ถูกต้องเกี่ยวกับหน้าที่ของเบรกเกอร์แต่ละชนิด เป็นหัวใจสำคัญในการป้องกันอัคคีภัยและอันตรายจากไฟดูด
+                    </p>
+                </div>
+
+                <!-- Interactive Cable Inspector -->
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+                    <h3 class="text-lg font-heading font-bold text-white flex items-center gap-2">
+                        <i class="ph-fill ph-plugs-connected text-amber-400 text-xl"></i>
+                        คลิกตรวจสอบรหัสสีและหน้าที่ของสายไฟฟ้า (ระบบ 1 เฟส 230 V, 50 Hz)
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Line Wire -->
+                        <button onclick="selectWireInfo('L')" id="wire-btn-L" class="p-4 rounded-2xl bg-slate-900 border-2 border-amber-500 text-left transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-0.5 rounded bg-amber-900/60 text-amber-300 font-mono-tech text-xs font-bold border border-amber-600">สายมีไฟ (Line : L)</span>
+                                    <span class="font-mono-tech text-xs text-red-400 font-bold">230 V</span>
+                                </div>
+                                <!-- Cable Graphic -->
+                                <div class="h-8 w-full rounded-lg bg-[#78350F] border-2 border-[#92400E] flex items-center px-3 shadow-inner mb-3">
+                                    <span class="text-xs font-heading font-semibold text-amber-100">ฉนวนสีน้ำตาล (Brown)</span>
+                                    <div class="ml-auto w-5 h-3 bg-orange-300 rounded-r"></div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-300">มีศักดิ์ไฟฟ้า 230 V เทียบกับดิน ทำหน้าที่นำกระแสไฟฟ้าจากแหล่งจ่ายเข้าสู่อุปกรณ์ (อันตรายหากสัมผัส!)</p>
+                        </button>
+
+                        <!-- Neutral Wire -->
+                        <button onclick="selectWireInfo('N')" id="wire-btn-N" class="p-4 rounded-2xl bg-slate-900 border-2 border-slate-700 hover:border-sky-500 text-left transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-0.5 rounded bg-sky-900/60 text-sky-300 font-mono-tech text-xs font-bold border border-sky-500">สายนิวทรัล (Neutral : N)</span>
+                                    <span class="font-mono-tech text-xs text-sky-400 font-bold">~0 V</span>
+                                </div>
+                                <!-- Cable Graphic -->
+                                <div class="h-8 w-full rounded-lg bg-[#0284C7] border-2 border-[#38BDF8] flex items-center px-3 shadow-inner mb-3">
+                                    <span class="text-xs font-heading font-semibold text-white">ฉนวนสีฟ้า (Light Blue)</span>
+                                    <div class="ml-auto w-5 h-3 bg-orange-300 rounded-r"></div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-300">มีศักดิ์ไฟฟ้าใกล้เคียง 0 V เทียบกับดิน ทำหน้าที่เป็นทางเดินกลับของกระแสไฟฟ้าเพื่อให้ครบวงจร</p>
+                        </button>
+
+                        <!-- Ground PE Wire -->
+                        <button onclick="selectWireInfo('PE')" id="wire-btn-PE" class="p-4 rounded-2xl bg-slate-900 border-2 border-slate-700 hover:border-emerald-500 text-left transition flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="px-2.5 py-0.5 rounded bg-emerald-900/60 text-emerald-300 font-mono-tech text-xs font-bold border border-emerald-500">สายดิน (Ground : PE)</span>
+                                    <span class="font-mono-tech text-xs text-emerald-400 font-bold">R ≤ 5 Ω</span>
+                                </div>
+                                <!-- Cable Graphic -->
+                                <div class="h-8 w-full rounded-lg border-2 border-emerald-400 flex items-center px-3 shadow-inner mb-3" style="background: repeating-linear-gradient(45deg, #15803D, #15803D 12px, #EAB308 12px, #EAB308 24px);">
+                                    <span class="text-xs font-heading font-bold text-slate-950 bg-white/90 px-2 py-0.5 rounded">เขียวแถบเหลือง</span>
+                                    <div class="ml-auto w-5 h-3 bg-orange-300 rounded-r"></div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-300">ระบายกระแสไฟฟ้ารั่วจากโครงโลหะลงสู่ดิน ความต้านทานหลักดินต้องไม่เกิน <span class="font-mono-tech text-emerald-400">5 Ω</span> ตามมาตรฐาน วสท.</p>
+                        </button>
+                    </div>
+
+                    <div id="wireDetailBox" class="p-4 rounded-xl bg-slate-900/90 border border-amber-500/40 text-sm text-slate-200">
+                        <strong class="text-amber-400 font-heading">ข้อควรจำสำหรับสาย Line (สีน้ำตาล):</strong> สวิตช์เปิด-ปิดไฟ และฟิวส์/เบรกเกอร์ย่อย จะต้องต่ออนุกรมเพื่อตัดวงจรที่สาย Line (L) เสมอ เพื่อไม่ให้มีแรงดันไฟฟ้าค้างอยู่ที่เครื่องใช้ไฟฟ้าเมื่อปิดสวิตช์
+                    </div>
+                </div>
+
+                <!-- Interactive Breaker Comparison (MCB vs RCD) -->
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+                    <div class="border-b border-slate-700 pb-3">
+                        <h3 class="text-lg font-heading font-bold text-white flex items-center gap-2">
+                            <i class="ph-fill ph-shield-warning text-red-400 text-xl"></i>
+                            ความจริงที่ต้องรู้: ทำไมเบรกเกอร์ธรรมดา (MCB) จึงไม่ช่วยชีวิตเมื่อคนถูกไฟดูด?
+                        </h3>
+                        <p class="text-xs text-slate-400">ทดลองกดจำลองสถานการณ์ "คนถูกไฟดูด 230 mA" เพื่อเปรียบเทียบปฏิกิริยาของอุปกรณ์ป้องกันทั้งสองชนิด</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <!-- MCB Card -->
+                        <div class="bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-3 relative">
+                            <div class="flex items-center justify-between">
+                                <span class="font-heading font-bold text-base text-white">1. ฟิวส์ (Fuse) / เบรกเกอร์ MCB</span>
+                                <span class="text-xs font-mono-tech bg-slate-800 text-slate-300 px-2.5 py-1 rounded border border-slate-600">พิกัดตัด: 16 A (16,000 mA)</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300">
+                                <strong>กลไกการทำงาน:</strong> ตรวจจับความร้อนจากกระแสไหลเกินพิกัด (Overload) หรือสนามแม่เหล็กจากไฟฟ้าลัดวงจร (Short Circuit)
+                            </p>
+                            <div class="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs sm:text-sm space-y-1">
+                                <div class="font-heading font-bold text-red-400 flex items-center gap-1.5">
+                                    <i class="ph-fill ph-x-circle text-lg"></i> ป้องกันไฟดูดคนได้หรือไม่? : ไม่ได้เด็ดขาด!
+                                </div>
+                                <p class="text-slate-300">เพราะกระแสที่ดูดคนเสียชีวิตใช้เพียง <span class="font-mono-tech text-amber-300">30 – 230 mA (0.03 – 0.23 A)</span> เบรกเกอร์ 16 A จึงมองว่าเป็นโหลดใช้งานปกติและจ่ายไฟสังหารต่อไปเรื่อยๆ</p>
+                            </div>
+                        </div>
+
+                        <!-- RCD / RCBO Card -->
+                        <div class="bg-slate-900 border border-emerald-500/40 rounded-2xl p-5 space-y-3 relative">
+                            <div class="flex items-center justify-between">
+                                <span class="font-heading font-bold text-base text-emerald-400">2. เครื่องตัดไฟรั่ว (RCD / RCBO / ELCB)</span>
+                                <span class="text-xs font-mono-tech bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded border border-emerald-500/40">พิกัดตัด: ≤ 30 mA (0.04 วินาที)</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-300">
+                                <strong>กลไกการทำงาน:</strong> เปรียบเทียบกระแสไหลไปทางสาย L กับกระแสไหลกลับทางสาย N (<span class="font-mono-tech">I_L - I_N</span>) หากรั่วลงดินหรือผ่านตัวคนเกิน <span class="font-mono-tech text-emerald-400">30 mA</span> จะดีดตัดไฟทันที
+                            </p>
+                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs sm:text-sm space-y-1">
+                                <div class="font-heading font-bold text-emerald-400 flex items-center gap-1.5">
+                                    <i class="ph-fill ph-check-circle text-lg"></i> ป้องกันไฟดูดคนได้หรือไม่? : ป้องกันได้!
+                                </div>
+                                <p class="text-slate-300">เมื่อติดตั้งร่วมกับ<strong>ระบบสายดิน (PE)</strong> เครื่อง RCD จะตัดวงจรตั้งแต่ไฟเริ่มรั่วลงสายดินก่อนที่คนจะมาสัมผัสเครื่องใช้ไฟฟ้าด้วยซ้ำ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 MODULE 3: เครื่องมือตรวจสอบและ PPE (IEC 60900)
+                 ========================================== -->
+            <section id="module-3" class="module-section hidden space-y-6">
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <span class="px-2.5 py-0.5 text-xs font-heading font-semibold bg-emerald-500 text-slate-950 rounded-md">บทที่ 3 (Module 3)</span>
+                    <h2 class="text-xl sm:text-2xl font-bold font-heading text-white mt-2 mb-2">เครื่องมือตรวจสอบกระแสไฟฟ้า และการเตรียมความพร้อมส่วนบุคคล (PPE)</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        ก่อนสัมผัสจุดต่อทางไฟฟ้าทุกครั้ง <strong>"ห้ามเชื่อใจสวิตช์ไฟหรือคำบอกเล่าของผู้อื่น"</strong> ต้องพิสูจน์ด้วยเครื่องมือวัดที่ได้มาตรฐาน และใช้เครื่องมือหุ้มฉนวนพิกัด <span class="font-mono-tech text-amber-400">1,000 V (IEC 60900)</span> เสมอ
+                    </p>
+                </div>
+
+                <!-- Interactive Test Lamp Simulator -->
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700 pb-3">
+                        <div>
+                            <h3 class="text-lg font-heading font-bold text-white flex items-center gap-2">
+                                <i class="ph-fill ph-screwdriver text-amber-400 text-xl"></i>
+                                ห้องฝึกจำลองการใช้ไขควงเช็คไฟ (Test Lamp / Mains Tester)
+                            </h3>
+                            <p class="text-xs text-slate-400">เลือกจุดที่จะนำปลายไขควงไปแตะ และเลือกเงื่อนไขการแตะแป้นโลหะท้ายด้ามเพื่อดูผลลัพธ์</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                        <!-- Controls -->
+                        <div class="lg:col-span-6 space-y-4">
+                            <div class="space-y-2">
+                                <label class="text-xs font-heading uppercase text-slate-400">1. เลือกจุดที่นำปลายไขควงเช็คไฟไปแตะ:</label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button onclick="updateTesterSim('wire', 'L')" id="tester-wire-L" class="p-3 rounded-xl bg-amber-500/20 border-2 border-amber-500 text-amber-300 font-heading font-semibold text-sm flex items-center justify-center gap-2">
+                                        <i class="ph-fill ph-lightning"></i> แตะสาย L (230V)
+                                    </button>
+                                    <button onclick="updateTesterSim('wire', 'N')" id="tester-wire-N" class="p-3 rounded-xl bg-slate-900 border-2 border-slate-700 text-slate-300 font-heading font-semibold text-sm flex items-center justify-center gap-2">
+                                        <i class="ph ph-minus-circle"></i> แตะสาย N (0V)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-xs font-heading uppercase text-slate-400">2. การใช้นิ้วแตะแป้นโลหะท้ายด้ามไขควง:</label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button onclick="updateTesterSim('finger', true)" id="tester-finger-yes" class="p-3 rounded-xl bg-emerald-500/20 border-2 border-emerald-500 text-emerald-300 font-heading font-semibold text-sm flex items-center justify-center gap-2">
+                                        <i class="ph-fill ph-hand-pointing"></i> แตะแป้นโลหะท้ายด้าม
+                                    </button>
+                                    <button onclick="updateTesterSim('finger', false)" id="tester-finger-no" class="p-3 rounded-xl bg-slate-900 border-2 border-slate-700 text-slate-300 font-heading font-semibold text-sm flex items-center justify-center gap-2">
+                                        <i class="ph ph-prohibit"></i> ไม่แตะแป้นท้ายด้าม
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label class="text-xs font-heading uppercase text-slate-400">3. สภาพการยืนของผู้วัด:</label>
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button onclick="updateTesterSim('ground', 'normal')" id="tester-ground-normal" class="p-2.5 rounded-xl bg-sky-500/20 border-2 border-sky-500 text-sky-300 font-heading text-xs font-semibold">
+                                        ยืนบนพื้นอาคารปกติ
+                                    </button>
+                                    <button onclick="updateTesterSim('ground', 'insulated')" id="tester-ground-insulated" class="p-2.5 rounded-xl bg-slate-900 border-2 border-slate-700 text-slate-300 font-heading text-xs font-semibold">
+                                        ยืนบนเก้าอี้พลาสติก/ฉนวนสมบูรณ์
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Visual Diagram of Test Lamp -->
+                        <div class="lg:col-span-6 bg-slate-900 border border-slate-700 rounded-2xl p-4 flex flex-col items-center justify-center space-y-4">
+                            <svg viewBox="0 0 420 150" class="w-full max-w-md h-auto">
+                                <!-- Wire Socket -->
+                                <rect x="10" y="45" width="55" height="60" rx="8" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+                                <text id="svgWireLabel" x="37" y="72" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-size="14" font-weight="bold">L:230V</text>
+                                <circle id="svgWireDot" cx="37" cy="88" r="6" fill="#EF4444"/>
+
+                                <!-- Metal Shaft -->
+                                <rect x="65" y="71" width="90" height="8" fill="#94A3B8"/>
+                                <!-- Insulated Sleeve -->
+                                <rect x="75" y="69" width="65" height="12" rx="2" fill="#DC2626"/>
+
+                                <!-- Handle Body -->
+                                <rect x="155" y="50" width="175" height="50" rx="10" fill="#334155" stroke="#64748B" stroke-width="2"/>
+
+                                <!-- 1 MegaOhm Resistor inside -->
+                                <rect x="170" y="66" width="55" height="18" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+                                <text x="197" y="79" text-anchor="middle" fill="#78350F" font-family="JetBrains Mono" font-size="10" font-weight="bold">R ≥ 1MΩ</text>
+
+                                <!-- Neon Bulb Window -->
+                                <rect x="240" y="60" width="55" height="30" rx="6" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+                                <circle id="svgNeonGlow" cx="267" cy="75" r="14" fill="#F59E0B" opacity="0.9"/>
+                                <circle id="svgNeonCore" cx="267" cy="75" r="7" fill="#FEF08A"/>
+
+                                <!-- Spring & End Cap -->
+                                <line x1="295" y1="75" x2="330" y2="75" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="4 3"/>
+                                <rect x="330" y="56" width="14" height="38" rx="3" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/>
+
+                                <!-- Finger Touching End Cap -->
+                                <g id="svgFingerGroup">
+                                    <path d="M 346 75 C 365 62, 395 62, 410 70 L 410 85 C 395 88, 365 88, 346 75 Z" fill="#FDBA74" stroke="#EA580C" stroke-width="1.5"/>
+                                    <text x="380" y="54" text-anchor="middle" fill="#38BDF8" font-family="Sarabun" font-size="11">นิ้วแตะครบวงจร</text>
+                                </g>
+                            </svg>
+
+                            <div id="testerResultBox" class="w-full p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/40 text-xs sm:text-sm text-slate-200 space-y-1">
+                                <div id="testerStatusTitle" class="font-heading font-bold text-amber-400">สถานะ: หลอดนีออนสว่างชัดเจน! (ตรวจพบไฟ 230V)</div>
+                                <p id="testerStatusDesc">ภายในไขควงมีตัวต้านทานสูงกว่า <span class="font-mono-tech">1 MΩ (1,000,000 Ω)</span> ลดทอนกระแสให้เหลือระดับไมโครแอมแปร์ (<span class="font-mono-tech">~0.2 mA</span>) ไหลผ่านนิ้วลงดินอย่างปลอดภัยเพื่อจุดหลอดนีออน</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IEC 60900 & PPE Checklist -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400">
+                                <i class="ph-fill ph-wrench text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-white">มาตรฐานเครื่องมือช่างไฟฟ้า IEC 60900</h4>
+                                <span class="text-xs font-mono-tech text-amber-400">พิกัดทนแรงดันไฟฟ้า 1,000 V AC</span>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            คีม ไขควง และคัตเตอร์ที่ใช้ในงานไฟฟ้า ต้องมีฉนวนหุ้ม 2 ชั้นและมีกระบังกั้นนิ้วมือลื่นไถลไปแตะโลหะ ผ่านการรับรองมาตรฐาน <strong>IEC 60900 (สัญลักษณ์สามเหลี่ยมคู่ 1000V)</strong> ห้ามนำคีมช่างกลทั่วไปที่หุ้มพลาสติกบางๆ กันลื่นมาใช้กับงานไฟฟ้าเด็ดขาด
+                        </p>
+                    </div>
+
+                    <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 space-y-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
+                                <i class="ph-fill ph-Boot text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-heading font-bold text-white">อุปกรณ์ป้องกันภัยส่วนบุคคล (PPE)</h4>
+                                <span class="text-xs font-mono-tech text-emerald-400">เพิ่มค่า R และลดความเสี่ยง Arc Flash</span>
+                            </div>
+                        </div>
+                        <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+                            <li><strong>สวมรองเท้าพื้นยางหุ้มส้นที่แห้งสนิท:</strong> เพื่อตัดเส้นทางกระแสไหลลงสู่พื้นดิน</li>
+                            <li><strong>ถอดเครื่องประดับโลหะทุกชนิด:</strong> แหวน นาฬิกา สร้อยข้อมือ เพราะโลหะนำไฟฟ้าและก่อให้เกิดประกายไฟระเบิด (Arc Flash) ลวกผิวหนังอย่างรุนแรง</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 MODULE 4: ขั้นตอนการปฏิบัติงานทางไฟฟ้าอย่างปลอดภัย (5 Golden Rules)
+                 ========================================== -->
+            <section id="module-4" class="module-section hidden space-y-6">
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <span class="px-2.5 py-0.5 text-xs font-heading font-semibold bg-amber-500 text-slate-950 rounded-md">บทที่ 4 (Module 4)</span>
+                    <h2 class="text-xl sm:text-2xl font-bold font-heading text-white mt-2 mb-2">ขั้นตอนการปฏิบัติงานทางไฟฟ้าอย่างปลอดภัย (5 Golden Rules)</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        ในการซ่อมบำรุงหรือเดินสายไฟ นักเรียนต้องปฏิบัติตามลำดับขั้นตอนความปลอดภัย 5 ขั้นตอนอย่างเคร่งครัด <strong>(ห้ามข้ามขั้นตอน!)</strong> ลองกดปฏิบัติภารกิจตามลำดับตั้งแต่ขั้นที่ 1 ถึง 5 ด้านล่างนี้
+                    </p>
+                </div>
+
+                <!-- Interactive Sequential Checklist -->
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                        <div class="text-sm font-heading font-semibold text-amber-300">
+                            สถานะการฝึกปฏิบัติ: <span id="goldenRuleStatusText" class="text-white">รอเริ่มต้นขั้นตอนที่ 1</span>
+                        </div>
+                        <button onclick="resetGoldenRules()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 font-heading flex items-center gap-1">
+                            <i class="ph ph-arrow-counter-clockwise"></i> เริ่มฝึกใหม่
+                        </button>
+                    </div>
+
+                    <div id="goldenRuleToast" class="hidden p-3 rounded-xl bg-red-500/20 border border-red-500/50 text-red-300 text-xs sm:text-sm font-heading"></div>
+
+                    <div class="space-y-3" id="goldenRulesList">
+                        <!-- Step 1 -->
+                        <div id="gr-card-1" class="p-4 rounded-2xl bg-slate-900 border-2 border-amber-500/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-amber-500 text-slate-950 font-mono-tech font-bold text-xs flex items-center justify-center">1</span>
+                                    <h4 class="font-heading font-bold text-white text-base">ตัดแหล่งจ่ายไฟอย่างสมบูรณ์ (Disconnect Completely)</h4>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 pl-8">สับเซอร์กิตเบรกเกอร์ลงที่ตำแหน่ง OFF หรือถอดปลั๊กออก <strong>ห้ามปลดเฉพาะสวิตช์ไฟผนัง</strong> เพราะอาจต่อผิดไปตัดที่สาย N ทำให้สาย L ยังมีไฟ 230V ค้างอยู่</p>
+                            </div>
+                            <button onclick="completeGoldenRule(1)" id="gr-btn-1" class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-heading font-bold text-xs sm:text-sm transition">
+                                สับเมนเบรกเกอร์ OFF
+                            </button>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div id="gr-card-2" class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition opacity-75">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-200 font-mono-tech font-bold text-xs flex items-center justify-center">2</span>
+                                    <h4 class="font-heading font-bold text-white text-base">ป้องกันการสับไฟกลับโดยไม่ตั้งใจ (Lockout / Tagout - LOTO)</h4>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 pl-8">คล้องกุญแจล็อกตู้เบรกเกอร์และติดป้ายเตือนสีแดงชัดเจนว่า <strong>"ห้ามเปิดไฟ กำลังปฏิบัติงานซ่อมบำรุง"</strong> ป้องกันเพื่อนร่วมชั้นมาสับไฟขึ้น</p>
+                            </div>
+                            <button onclick="completeGoldenRule(2)" id="gr-btn-2" class="shrink-0 px-4 py-2.5 rounded-xl bg-slate-700 text-slate-300 font-heading font-bold text-xs sm:text-sm transition">
+                                ติดป้ายเตือน LOTO
+                            </button>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div id="gr-card-3" class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition opacity-75">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-200 font-mono-tech font-bold text-xs flex items-center justify-center">3</span>
+                                    <h4 class="font-heading font-bold text-white text-base">ตรวจสอบการปลอดกระแสไฟฟ้า (Verify Dead Circuit)</h4>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 pl-8">ใช้หลักการ <strong>"ทดสอบเครื่องมือวัดกับแหล่งที่มีไฟ -> วัดจุดปฏิบัติงานทั้ง L และ N -> ทดสอบเครื่องมือซ้ำ"</strong> เพื่อให้มั่นใจว่าเครื่องมือวัดไม่ได้เสีย</p>
+                            </div>
+                            <button onclick="completeGoldenRule(3)" id="gr-btn-3" class="shrink-0 px-4 py-2.5 rounded-xl bg-slate-700 text-slate-300 font-heading font-bold text-xs sm:text-sm transition">
+                                วัดเช็กไฟซ้ำ 3 ขั้นตอน
+                            </button>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div id="gr-card-4" class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition opacity-75">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-200 font-mono-tech font-bold text-xs flex items-center justify-center">4</span>
+                                    <h4 class="font-heading font-bold text-white text-base">ปฏิบัติงานในพื้นที่แห้ง และใช้เทคนิคมือเดียว (One-Hand Rule)</h4>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 pl-8">หากจำเป็นต้องวัดค่าขณะมีไฟ ให้ใช้มือข้างเดียวจับสายวัด ส่วนมืออีกข้างเก็บไว้ข้างลำตัว เพื่อป้องกันกระแสไหลเข้าแขนซ้ายผ่านขั้วหัวใจไปออกแขนขวา</p>
+                            </div>
+                            <button onclick="completeGoldenRule(4)" id="gr-btn-4" class="shrink-0 px-4 py-2.5 rounded-xl bg-slate-700 text-slate-300 font-heading font-bold text-xs sm:text-sm transition">
+                                ปฏิบัติงานตามกฎมือเดียว
+                            </button>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div id="gr-card-5" class="p-4 rounded-2xl bg-slate-900/60 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition opacity-75">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-200 font-mono-tech font-bold text-xs flex items-center justify-center">5</span>
+                                    <h4 class="font-heading font-bold text-white text-base">ตรวจสอบความสมบูรณ์ก่อนจ่ายไฟกลับ (Inspect Before Re-energizing)</h4>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-300 pl-8">ตรวจการพันเทปพันสายไฟ ใช้มัลติมิเตอร์วัดความต้านทาน (<span class="font-mono-tech">Ω</span>) เช็กว่าสาย L กับ N ไม่ได้ลัดวงจรกัน เก็บเครื่องมือออกให้หมดก่อนปลดป้าย LOTO</p>
+                            </div>
+                            <button onclick="completeGoldenRule(5)" id="gr-btn-5" class="shrink-0 px-4 py-2.5 rounded-xl bg-slate-700 text-slate-300 font-heading font-bold text-xs sm:text-sm transition">
+                                วัดเช็กลัดวงจร & จ่ายไฟ
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 MODULE 5: ขั้นตอนการช่วยเหลือผู้ประสบอันตรายและ CPR/AED
+                 ========================================== -->
+            <section id="module-5" class="module-section hidden space-y-6">
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <span class="px-2.5 py-0.5 text-xs font-heading font-semibold bg-red-500 text-white rounded-md">บทที่ 5 (Module 5)</span>
+                    <h2 class="text-xl sm:text-2xl font-bold font-heading text-white mt-2 mb-2">ขั้นตอนการช่วยเหลือผู้ประสบอันตรายจากไฟฟ้าดูด และการปฐมพยาบาล (CPR + AED)</h2>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        กฎเหล็กข้อแรกเมื่อเห็นคนถูกไฟดูดคือ <strong class="text-red-400">"ห้ามเข้าไปจับหรือดึงตัวผู้เคราะห์ร้ายด้วยมือเปล่าโดยเด็ดขาด"</strong> เพราะคุณจะกลายเป็นผู้เคราะห์ร้ายรายที่สองทันที
+                    </p>
+                </div>
+
+                <!-- Interactive Emergency Decision Simulator -->
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+                        <h3 class="text-lg font-heading font-bold text-white flex items-center gap-2">
+                            <i class="ph-fill ph-first-aid-kit text-red-400 text-xl"></i>
+                            สถานการณ์จำลองกู้ชีพ: พบเพื่อนถูกสายไฟพัดลมที่ชำรุดดูดเกร็งค้างอยู่กับพื้น!
+                        </h3>
+                        <button onclick="resetRescueScenario()" class="text-xs px-3 py-1 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 font-heading">เริ่มใหม่</button>
+                    </div>
+
+                    <div id="rescueScenarioBox" class="p-4 sm:p-5 rounded-2xl bg-slate-900 border border-slate-700 space-y-4">
+                        <div id="rescueStepBadge" class="inline-block px-3 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-heading font-bold">
+                            การตัดสินใจขั้นที่ 1 จาก 3 : การแยกผู้ประสบเหตุออกจากกระแสไฟฟ้า
+                        </div>
+                        <h4 id="rescueQuestionTitle" class="text-base sm:text-lg font-heading font-bold text-white">
+                            เพื่อนกำลังถูกกระแสไฟฟ้าดูดมือกำสายไฟแน่น คุณอยู่ในห้องเกิดเหตุแต่ตู้เมนเบรกเกอร์อยู่อีกอาคารหนึ่ง คุณควรทำอย่างไรเป็นอันดับแรก?
+                        </h4>
+                        <div id="rescueOptionsGrid" class="grid grid-cols-1 gap-3">
+                            <!-- Rendered by JS -->
+                        </div>
+                        <div id="rescueFeedbackBox" class="hidden p-3.5 rounded-xl text-xs sm:text-sm"></div>
+                    </div>
+                </div>
+
+                <!-- Interactive CPR Metronome (110 BPM) -->
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <h3 class="text-lg font-heading font-bold text-white flex items-center gap-2">
+                                <i class="ph-fill ph-heartbeat text-red-400 text-xl"></i>
+                                เครื่องฝึกจังหวะการกดหน้าอก CPR มาตรฐาน (100 – 120 ครั้ง/นาที, ลึก 5 – 6 ซม.)
+                            </h3>
+                            <p class="text-xs text-slate-300">
+                                กระแสไฟฟ้ามักทำให้เกิดภาวะ<strong>หัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation)</strong> ต้องกดหน้าอกทำ CPR ทันทีควบคู่กับการใช้เครื่องกระตุกหัวใจไฟฟ้าอัตโนมัติ (<strong>AED</strong>)
+                            </p>
+                        </div>
+                        <button onclick="toggleCprMetronome()" id="cprToggleBtn" class="shrink-0 px-4 py-2.5 rounded-xl bg-red-500 hover:bg-red-400 text-white font-heading font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition">
+                            <i class="ph-fill ph-play"></i> เปิดจังหวะ CPR (110 BPM)
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center bg-slate-900 p-4 rounded-xl border border-slate-700">
+                        <div class="flex items-center gap-3">
+                            <div id="cprVisualPulse" class="w-12 h-12 rounded-full bg-red-500/20 border-2 border-red-500 flex items-center justify-center text-red-400 transition-transform duration-100">
+                                <i class="ph-fill ph-heart text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 font-heading">ความเร็วมาตรฐาน</div>
+                                <div class="text-lg font-mono-tech font-bold text-white">100 - 120 BPM</div>
+                            </div>
+                        </div>
+                        <div class="border-t sm:border-t-0 sm:border-l border-slate-800 pt-2 sm:pt-0 sm:pl-4">
+                            <div class="text-xs text-slate-400 font-heading">ความลึกในการกดหน้าอก</div>
+                            <div class="text-lg font-mono-tech font-bold text-amber-400">5 – 6 เซนติเมตร</div>
+                        </div>
+                        <div class="border-t sm:border-t-0 sm:border-l border-slate-800 pt-2 sm:pt-0 sm:pl-4">
+                            <div class="text-xs text-slate-400 font-heading">สายด่วนการแพทย์ฉุกเฉิน</div>
+                            <div class="text-lg font-mono-tech font-bold text-emerald-400">โทร 1669 + ขอเครื่อง AED</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 MODULE 6: ห้องทดลองจำลองกฎของโอห์มและอันตรายจากกระแสไฟฟ้ารั่ว (Virtual Lab)
+                 ========================================== -->
+            <section id="module-6" class="module-section hidden space-y-6">
+                <div class="bg-gradient-to-r from-slate-800 via-slate-800 to-emerald-950/40 border border-emerald-500/40 rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2.5 py-0.5 text-xs font-heading font-semibold bg-emerald-500 text-slate-950 rounded-md">บทที่ 6 : ห้องทดลองเสมือนจริง (Interactive Virtual Lab)</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold font-heading text-white mb-1">ห้องทดลองจำลองกฎของโอห์มและอันตรายจากกระแสไฟฟ้ารั่วสู่ร่างกาย</h2>
+                    <p class="text-slate-300 text-xs sm:text-sm">
+                        เลือกพรีเซ็ตสถานการณ์จากข่าวจริง หรือปรับค่าแรงดันไฟฟ้า ความต้านทานร่างกาย สายดิน และเครื่องตัดไฟรั่ว RCD เพื่อสังเกตเส้นทางการไหลของกระแสไฟฟ้าและปฏิกิริยาของอุปกรณ์ป้องกันแบบเรียลไทม์
+                    </p>
+                </div>
+
+                <!-- News Scenario Quick Presets -->
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+                    <div class="text-xs font-heading font-semibold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                        <i class="ph-fill ph-Sliders"></i> เลือกจำลองสถานการณ์จากข่าวจริง (Scenario Presets):
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        <button onclick="applyLabPreset('heater_fatal')" class="p-3 rounded-xl bg-slate-900 hover:bg-red-950/40 border border-red-500/40 text-left transition">
+                            <div class="text-xs font-heading font-bold text-red-400">1. เครื่องทำน้ำอุ่นไม่มีสายดิน</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">230V | ตัวเปียก 800Ω | ไม่มี PE/RCD</div>
+                        </button>
+                        <button onclick="applyLabPreset('cooler_saved')" class="p-3 rounded-xl bg-slate-900 hover:bg-emerald-950/40 border border-emerald-500/40 text-left transition">
+                            <div class="text-xs font-heading font-bold text-emerald-400">2. ตู้กดน้ำมีสายดิน + RCD</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">230V | เท้าเปียก 800Ω | มี PE 2Ω + RCD</div>
+                        </button>
+                        <button onclick="applyLabPreset('sweaty_hand')" class="p-3 rounded-xl bg-slate-900 hover:bg-amber-950/40 border border-amber-500/40 text-left transition">
+                            <div class="text-xs font-heading font-bold text-amber-400">3. จับสายไฟถลอกขณะมือชื้นเหงื่อ</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">230V | มือชื้น 2,500Ω | มีแค่ MCB 16A</div>
+                        </button>
+                        <button onclick="applyLabPreset('classroom_12v')" class="p-3 rounded-xl bg-slate-900 hover:bg-sky-950/40 border border-sky-500/40 text-left transition">
+                            <div class="text-xs font-heading font-bold text-sky-400">4. ชุดทดลองไฟ 12V ในห้องเรียน</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">12V | มือชื้น 2,500Ω | ปลอดภัยสูง</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Lab Workbench Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <!-- Left Column: Visual SVG Circuit & Telemetry (7 cols) -->
+                    <div class="lg:col-span-7 bg-slate-900 border border-slate-700 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4 shadow-xl">
+                        <!-- Top Telemetry Readouts -->
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div class="bg-slate-800/90 border border-slate-700 p-3 rounded-xl">
+                                <div class="text-[11px] text-slate-400 font-heading">แรงดันตกคร่อมจุดสัมผัส</div>
+                                <div id="labTouchVoltage" class="text-lg sm:text-xl font-mono-tech font-bold text-amber-400">230.0 V</div>
+                            </div>
+                            <div class="bg-slate-800/90 border border-slate-700 p-3 rounded-xl">
+                                <div class="text-[11px] text-slate-400 font-heading">กระแสผ่านร่างกาย (I_body)</div>
+                                <div id="labBodyCurrent" class="text-lg sm:text-xl font-mono-tech font-bold text-red-400">287.5 mA</div>
+                            </div>
+                            <div class="bg-slate-800/90 border border-slate-700 p-3 rounded-xl">
+                                <div class="text-[11px] text-slate-400 font-heading">กระแสลงสายดิน (I_PE)</div>
+                                <div id="labGroundCurrent" class="text-lg sm:text-xl font-mono-tech font-bold text-emerald-400">0.0 A</div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive SVG Schematic Canvas -->
+                        <div class="relative bg-slate-950 border border-slate-800 rounded-xl p-2 overflow-hidden">
+                            <svg id="labCircuitSvg" viewBox="0 0 600 310" class="w-full h-auto">
+                                <!-- Grid lines -->
+                                <line x1="0" y1="270" x2="600" y2="270" stroke="#334155" stroke-width="3"/>
+                                <text x="20" y="292" fill="#94A3B8" font-family="JetBrains Mono" font-size="11">EARTH GROUND (พื้นดินอ้างอิง 0V)</text>
+
+                                <!-- AC Source Box -->
+                                <rect x="18" y="40" width="95" height="90" rx="10" fill="#1E293B" stroke="#475569" stroke-width="2"/>
+                                <text x="65" y="65" text-anchor="middle" fill="#F8FAFC" font-family="Prompt" font-size="12" font-weight="bold">แหล่งจ่ายไฟ</text>
+                                <text id="svgSourceVoltageText" x="65" y="92" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-size="18" font-weight="bold">230 V</text>
+                                <text x="65" y="112" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">AC 50Hz</text>
+
+                                <!-- Breaker Box (MCB & RCD) -->
+                                <rect x="145" y="30" width="125" height="80" rx="10" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+                                <text x="207" y="52" text-anchor="middle" fill="#E2E8F0" font-family="Prompt" font-size="11" font-weight="bold">ตู้ควบคุม (Consumer)</text>
+                                <text id="svgMcbStatus" x="207" y="73" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono" font-size="10">MCB 16A: ON (ไม่ตัด)</text>
+                                <text id="svgRcdStatus" x="207" y="93" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="10">RCD 30mA: ปิดใช้งาน</text>
+
+                                <!-- Wire L from Source to Appliance -->
+                                <line x1="113" y1="65" x2="145" y2="65" stroke="#B45309" stroke-width="4"/>
+                                <line x1="270" y1="65" x2="345" y2="65" stroke="#B45309" stroke-width="4"/>
+                                <!-- Animated Current on Line -->
+                                <line id="svgAnimLine" x1="113" y1="65" x2="345" y2="65" stroke="#FBBF24" stroke-width="3" class="current-flow-fast"/>
+
+                                <!-- Faulty Metallic Appliance -->
+                                <rect id="svgApplianceBox" x="345" y="35" width="105" height="125" rx="10" fill="#1E293B" stroke="#EF4444" stroke-width="2.5"/>
+                                <text x="397" y="58" text-anchor="middle" fill="#F8FAFC" font-family="Prompt" font-size="12" font-weight="bold">เครื่องใช้ไฟฟ้า</text>
+                                <text x="397" y="76" text-anchor="middle" fill="#FCA5A5" font-family="Sarabun" font-size="11">(ไฟรั่วที่โครงโลหะ!)</text>
+                                <circle cx="397" cy="105" r="14" fill="#EF4444" opacity="0.25"/>
+                                <text x="397" y="110" text-anchor="middle" fill="#F87171" font-family="JetBrains Mono" font-size="14" font-weight="bold">⚡</text>
+
+                                <!-- PE Ground Wire Path (From Appliance to Earth) -->
+                                <g id="svgPeGroup" opacity="0.25">
+                                    <line x1="380" y1="160" x2="380" y2="270" stroke="#10B981" stroke-width="4"/>
+                                    <line id="svgAnimPe" x1="380" y1="160" x2="380" y2="270" stroke="#A7F3D0" stroke-width="3" class="current-flow-fast hidden"/>
+                                    <rect x="315" y="195" width="60" height="24" rx="4" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+                                    <text x="345" y="211" text-anchor="middle" fill="#6EE7B7" font-family="JetBrains Mono" font-size="10">PE: 2Ω</text>
+                                </g>
+
+                                <!-- Human Touching Appliance -->
+                                <line x1="450" y1="95" x2="495" y2="95" stroke="#EF4444" stroke-width="3"/>
+                                <g id="svgHumanGroup">
+                                    <!-- Head -->
+                                    <circle id="svgHumanHead" cx="520" cy="65" r="16" fill="#334155" stroke="#F87171" stroke-width="2.5"/>
+                                    <!-- Body Torso -->
+                                    <rect id="svgHumanTorso" x="502" y="85" width="36" height="65" rx="8" fill="#334155" stroke="#F87171" stroke-width="2.5"/>
+                                    <!-- Heart Icon inside Torso -->
+                                    <circle id="svgHeartDot" cx="520" cy="112" r="8" fill="#EF4444" class="animate-vfib"/>
+                                    <!-- Legs to Ground -->
+                                    <line x1="512" y1="150" x2="512" y2="270" stroke="#94A3B8" stroke-width="5"/>
+                                    <line x1="528" y1="150" x2="528" y2="270" stroke="#94A3B8" stroke-width="5"/>
+                                    <!-- Animated Current through Human Body -->
+                                    <path id="svgAnimBody" d="M 450 95 L 520 95 L 520 270" fill="none" stroke="#F87171" stroke-width="3.5" class="current-flow-fast"/>
+                                </g>
+                                <text id="svgHumanRLabel" x="520" y="255" text-anchor="middle" fill="#FBBF24" font-family="JetBrains Mono" font-size="11" font-weight="bold">R = 800 Ω</text>
+                            </svg>
+                        </div>
+
+                        <!-- Diagnostic Verdict Banner -->
+                        <div id="labVerdictBanner" class="p-4 rounded-xl bg-red-500/15 border border-red-500/50 space-y-1.5">
+                            <div class="flex items-center justify-between">
+                                <span id="labVerdictTitle" class="font-heading font-bold text-base text-red-400 flex items-center gap-2">
+                                    <i class="ph-fill ph-skull"></i> อันตรายถึงชีวิต! หัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation)
+                                </span>
+                                <span id="labBreakerBadge" class="text-xs font-mono-tech px-2 py-0.5 rounded bg-red-500/30 text-red-200 font-bold">MCB 16A ไม่ตัดวงจร!</span>
+                            </div>
+                            <p id="labVerdictDesc" class="text-xs sm:text-sm text-slate-200">
+                                กระแสไฟรั่วไหลผ่านร่างกายสูงถึง <span class="font-mono-tech font-bold">287.50 mA</span> เนื่องจากไม่มีสายดินและไม่มีเครื่อง RCD เบรกเกอร์ MCB 16A (16,000 mA) มองว่ากระแสยังไม่เกินพิกัดจึงจ่ายไฟต่อเนื่อง
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Parameter Controls (5 cols) -->
+                    <div class="lg:col-span-5 bg-slate-800 border border-slate-700 rounded-2xl p-4 sm:p-5 space-y-5 shadow-xl">
+                        <h3 class="text-base font-heading font-bold text-white border-b border-slate-700 pb-2.5 flex items-center gap-2">
+                            <i class="ph-fill ph-faders text-amber-400"></i> แผงควบคุมตัวแปรทางวิศวกรรม
+                        </h3>
+
+                        <!-- 1. Voltage Selector -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-heading text-slate-300 flex justify-between">
+                                <span>1. แรงดันไฟฟ้าแหล่งจ่าย (Voltage : V)</span>
+                                <span id="labVLabel" class="font-mono-tech font-bold text-amber-400">230 V (ไฟบ้าน 1 เฟส)</span>
+                            </label>
+                            <div class="grid grid-cols-5 gap-1.5">
+                                <button onclick="setLabVoltage(12)" id="v-btn-12" class="py-2 rounded-lg bg-slate-900 border border-slate-700 font-mono-tech text-xs font-bold text-slate-300 hover:border-amber-400">12V</button>
+                                <button onclick="setLabVoltage(24)" id="v-btn-24" class="py-2 rounded-lg bg-slate-900 border border-slate-700 font-mono-tech text-xs font-bold text-slate-300 hover:border-amber-400">24V</button>
+                                <button onclick="setLabVoltage(110)" id="v-btn-110" class="py-2 rounded-lg bg-slate-900 border border-slate-700 font-mono-tech text-xs font-bold text-slate-300 hover:border-amber-400">110V</button>
+                                <button onclick="setLabVoltage(230)" id="v-btn-230" class="py-2 rounded-lg bg-amber-500 text-slate-950 font-mono-tech text-xs font-bold">230V</button>
+                                <button onclick="setLabVoltage(380)" id="v-btn-380" class="py-2 rounded-lg bg-slate-900 border border-slate-700 font-mono-tech text-xs font-bold text-slate-300 hover:border-amber-400">380V</button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Body Condition Selector -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-heading text-slate-300">2. สภาพความต้านทานร่างกายและรองเท้า (<span class="font-mono-tech">R_body</span>)</label>
+                            <div class="grid grid-cols-1 gap-2">
+                                <button onclick="setLabResistance(100000)" id="r-btn-100000" class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-left flex justify-between items-center hover:border-emerald-400 transition">
+                                    <span class="text-xs font-heading text-slate-200">ผิวแห้งสนิท + สวมรองเท้าเซฟตี้</span>
+                                    <span class="font-mono-tech text-xs font-bold text-emerald-400">100,000 Ω</span>
+                                </button>
+                                <button onclick="setLabResistance(15000)" id="r-btn-15000" class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-left flex justify-between items-center hover:border-sky-400 transition">
+                                    <span class="text-xs font-heading text-slate-200">ผิวหนังแห้งปกติ (ยืนพื้นแห้ง)</span>
+                                    <span class="font-mono-tech text-xs font-bold text-sky-400">15,000 Ω</span>
+                                </button>
+                                <button onclick="setLabResistance(2500)" id="r-btn-2500" class="p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-left flex justify-between items-center hover:border-amber-400 transition">
+                                    <span class="text-xs font-heading text-slate-200">มือชื้นเหงื่อ / ไม่สวมรองเท้า</span>
+                                    <span class="font-mono-tech text-xs font-bold text-amber-400">2,500 Ω</span>
+                                </button>
+                                <button onclick="setLabResistance(800)" id="r-btn-800" class="p-2.5 rounded-xl bg-red-500/20 border-2 border-red-500 text-left flex justify-between items-center transition">
+                                    <span class="text-xs font-heading font-bold text-white">ตัวเปียกน้ำ / อาบน้ำ / ยืนพื้นเปียก</span>
+                                    <span class="font-mono-tech text-xs font-bold text-red-400">800 Ω</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3. Engineering Protection Toggles -->
+                        <div class="space-y-3 pt-2 border-t border-slate-700">
+                            <label class="text-xs font-heading text-slate-300 block">3. ระบบป้องกันทางวิศวกรรม (Protection System)</label>
+
+                            <!-- Grounding Switch -->
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-700">
+                                <div>
+                                    <div class="text-xs sm:text-sm font-heading font-bold text-emerald-400">สายดินมาตรฐาน (PE : R ≤ 2 Ω)</div>
+                                    <div class="text-[11px] text-slate-400">ดึงกระแสรั่วลงดินและลดแรงดันสัมผัสที่โครงโลหะ</div>
+                                </div>
+                                <button onclick="toggleLabGround()" id="labGroundSwitch" class="px-3.5 py-2 rounded-lg bg-slate-700 text-slate-300 font-mono-tech text-xs font-bold transition">
+                                    OFF (ไม่มี)
+                                </button>
+                            </div>
+
+                            <!-- RCD Switch -->
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-700">
+                                <div>
+                                    <div class="text-xs sm:text-sm font-heading font-bold text-sky-400">เครื่องตัดไฟรั่ว RCD / RCBO (30 mA)</div>
+                                    <div class="text-[11px] text-slate-400">ตัดวงจรภายใน 0.04 วินาที เมื่อไฟรั่ว ≥ 30 mA</div>
+                                </div>
+                                <button onclick="toggleLabRcd()" id="labRcdSwitch" class="px-3.5 py-2 rounded-lg bg-slate-700 text-slate-300 font-mono-tech text-xs font-bold transition">
+                                    OFF (ไม่มี)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 MODULE 7: แบบทดสอบวัดความรู้เชิงวิเคราะห์ 10 ข้อ
+                 ========================================== -->
+            <section id="module-7" class="module-section hidden space-y-6">
+                <div class="bg-slate-800 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 text-xs font-heading font-semibold bg-amber-500 text-slate-950 rounded-md">บทที่ 7 : แบบประเมินผล (10 ข้อ)</span>
+                        <h2 class="text-xl sm:text-2xl font-bold font-heading text-white mt-2">แบบทดสอบวัดความเข้าใจเชิงวิเคราะห์ด้านความปลอดภัยทางไฟฟ้า</h2>
+                        <p class="text-xs sm:text-sm text-slate-300">เลือกคำตอบที่ถูกต้องที่สุด ระบบจะตรวจคำตอบพร้อมอธิบายเหตุผลตามหลักวิศวกรรมไฟฟ้าทันที</p>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700 px-4 py-3 rounded-xl text-center shrink-0">
+                        <div class="text-xs text-slate-400 font-heading">คะแนนสะสม</div>
+                        <div id="quizScoreTop" class="text-2xl font-mono-tech font-bold text-amber-400">0 / 10</div>
+                    </div>
+                </div>
+
+                <!-- Quiz Certificate / Summary Card (Shown when all 10 answered) -->
+                <div id="quizSummaryBanner" class="hidden bg-gradient-to-br from-emerald-950/90 via-slate-900 to-slate-900 border-2 border-emerald-500 rounded-2xl p-6 text-center space-y-4 shadow-2xl">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mx-auto">
+                        <i class="ph-fill ph-seal-check text-4xl"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="text-xs font-mono-tech uppercase tracking-widest text-emerald-400">Electrical Safety Assessment Completed</span>
+                        <h3 class="text-2xl font-heading font-bold text-white">สรุปผลการทดสอบความรู้ความปลอดภัยทางไฟฟ้า</h3>
+                        <p id="quizFinalComment" class="text-sm text-slate-300">คุณทำแบบทดสอบครบทั้ง 10 ข้อเรียบร้อยแล้ว สามารถแคปหน้าจอนี้เพื่อส่งผลการเรียนให้คุณครูได้ทันที</p>
+                    </div>
+                    <div class="inline-block bg-slate-950/90 border border-slate-700 px-6 py-3 rounded-2xl">
+                        <div class="text-xs text-slate-400 font-heading">คะแนนที่ได้</div>
+                        <div id="quizFinalScoreDisplay" class="text-3xl font-mono-tech font-bold text-emerald-400">10 / 10 (100%)</div>
+                    </div>
+                    <div>
+                        <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-heading font-bold text-sm inline-flex items-center gap-2 transition">
+                            <i class="ph-bold ph-arrow-counter-clockwise"></i> ทำแบบทดสอบใหม่อีกครั้ง
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Questions Container -->
+                <div id="quizQuestionsContainer" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <!-- Next / Prev Module Bottom Navigation Card -->
+            <div class="bg-slate-800/90 border border-slate-700 rounded-2xl p-4 flex items-center justify-between shadow-lg">
+                <button onclick="navigateModule(-1)" id="prevModBtn" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-heading text-sm font-semibold flex items-center gap-2 transition disabled:opacity-40">
+                    <i class="ph-bold ph-arrow-left"></i> บทก่อนหน้า
+                </button>
+                <span id="bottomPageIndicator" class="text-xs font-mono-tech text-slate-400">หน้า 1 / 8</span>
+                <button onclick="navigateModule(1)" id="nextModBtn" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-heading text-sm font-bold flex items-center gap-2 transition shadow-md">
+                    บทถัดไป <i class="ph-bold ph-arrow-right"></i>
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Mobile Sticky Bottom Quick Bar -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-2 py-2 flex items-center justify-around shadow-2xl">
+        <button onclick="switchModule(0)" id="mob-nav-0" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-amber-400">
+            <i class="ph-fill ph-newspaper text-xl"></i>
+            <span class="text-[10px] font-heading">กรณีข่าว</span>
+        </button>
+        <button onclick="switchModule(1)" id="mob-nav-1" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-400">
+            <i class="ph-fill ph-heartbeat text-xl"></i>
+            <span class="text-[10px] font-heading">ทฤษฎี/R</span>
+        </button>
+        <button onclick="switchModule(2)" id="mob-nav-2" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-400">
+            <i class="ph-fill ph-plugs text-xl"></i>
+            <span class="text-[10px] font-heading">สายไฟ/RCD</span>
+        </button>
+        <button onclick="switchModule(4)" id="mob-nav-4" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-400">
+            <i class="ph-fill ph-list-checks text-xl"></i>
+            <span class="text-[10px] font-heading">กฎ 5 ข้อ</span>
+        </button>
+        <button onclick="switchModule(6)" id="mob-nav-6" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-400">
+            <i class="ph-fill ph-flask text-xl"></i>
+            <span class="text-[10px] font-heading">Virtual Lab</span>
+        </button>
+        <button onclick="switchModule(7)" id="mob-nav-7" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-slate-400">
+            <i class="ph-fill ph-exam text-xl"></i>
+            <span class="text-[10px] font-heading">สอบ 10 ข้อ</span>
+        </button>
+    </nav>
+
+    <!-- ==========================================
+         APPLICATION JAVASCRIPT LOGIC
+         ========================================== -->
+    <script>
+        // Module Metadata
+        const modulesData = [
+            { id: 0, short: "บทนำ: สถิติ & ข่าวจริง", title: "บทนำ: สถิติและกรณีศึกษาจากข่าว", icon: "ph-newspaper-clipping" },
+            { id: 1, short: "บทที่ 1: กฎของโอห์ม & สรีรวิทยา", title: "บทที่ 1: กลไกอันตราย & สรีรวิทยา", icon: "ph-heartbeat" },
+            { id: 2, short: "บทที่ 2: สายไฟ มอก. & RCD", title: "บทที่ 2: มาตรฐานสายไฟ & อุปกรณ์ป้องกัน", icon: "ph-plugs-connected" },
+            { id: 3, short: "บทที่ 3: ไขควงเช็คไฟ & PPE", title: "บทที่ 3: เครื่องมือวัด & PPE (IEC 60900)", icon: "ph-screwdriver" },
+            { id: 4, short: "บทที่ 4: กฎความปลอดภัย 5 ข้อ", title: "บทที่ 4: ขั้นตอนปฏิบัติงาน 5 Golden Rules", icon: "ph-shield-check" },
+            { id: 5, short: "บทที่ 5: ช่วยเหลือ & CPR/AED", title: "บทที่ 5: การช่วยเหลือ & ปฐมพยาบาล CPR", icon: "ph-first-aid-kit" },
+            { id: 6, short: "บทที่ 6: ห้องทดลอง Virtual Lab", title: "บทที่ 6: ห้องทดลองจำลองกฎของโอห์ม", icon: "ph-flask" },
+            { id: 7, short: "บทที่ 7: แบบทดสอบ 10 ข้อ", title: "บทที่ 7: แบบทดสอบเชิงวิเคราะห์ 10 ข้อ", icon: "ph-exam" }
+        ];
+
+        let currentModuleIndex = 0;
+        const visitedModules = new Set([0]);
+
+        // Initialize Navigation & UI
+        function renderNavigation() {
+            const desktopNav = document.getElementById('desktopNavList');
+            const mobilePills = document.getElementById('mobileTopPills');
+            desktopNav.innerHTML = '';
+            mobilePills.innerHTML = '';
+
+            modulesData.forEach((mod, idx) => {
+                const isCurrent = idx === currentModuleIndex;
+                const isDone = visitedModules.has(idx);
+
+                // Desktop Sidebar Item
+                const btn = document.createElement('button');
+                btn.onclick = () => switchModule(idx);
+                btn.className = `w-full text-left px-3 py-2.5 rounded-xl font-heading text-xs sm:text-sm flex items-center justify-between transition ${
+                    isCurrent
+                        ? 'bg-amber-500 text-slate-950 font-bold shadow-md'
+                        : 'text-slate-300 hover:bg-slate-700/60'
+                }`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2.5 truncate">
+                        <i class="ph-fill ${mod.icon} text-base ${isCurrent ? 'text-slate-950' : 'text-amber-400'}"></i>
+                        <span class="truncate">${mod.short}</span>
+                    </div>
+                    ${isDone ? `<i class="ph-fill ph-check-circle text-sm ${isCurrent ? 'text-slate-950' : 'text-emerald-400'}"></i>` : ''}
+                `;
+                desktopNav.appendChild(btn);
+
+                // Mobile Top Pill
+                const pill = document.createElement('button');
+                pill.onclick = () => switchModule(idx);
+                pill.className = `shrink-0 px-3.5 py-2 rounded-xl font-heading text-xs font-semibold flex items-center gap-1.5 border transition ${
+                    isCurrent
+                        ? 'bg-amber-500 text-slate-950 border-amber-400 font-bold shadow'
+                        : 'bg-slate-800 text-slate-300 border-slate-700'
+                }`;
+                pill.innerHTML = `<i class="ph-fill ${mod.icon}"></i><span>${mod.short}</span>`;
+                mobilePills.appendChild(pill);
+            });
+
+            // Update Progress Bar
+            const pct = Math.round((visitedModules.size / modulesData.length) * 100);
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('progressText').textContent = `${pct}% (${visitedModules.size}/${modulesData.length})`;
+
+            // Update Bottom Prev/Next buttons
+            document.getElementById('prevModBtn').disabled = currentModuleIndex === 0;
+            const nextBtn = document.getElementById('nextModBtn');
+            if (currentModuleIndex === modulesData.length - 1) {
+                nextBtn.innerHTML = `<i class="ph-bold ph-check"></i> จบหลักสูตร`;
+            } else {
+                nextBtn.innerHTML = `บทถัดไป <i class="ph-bold ph-arrow-right"></i>`;
+            }
+            document.getElementById('bottomPageIndicator').textContent = `บทเรียน ${currentModuleIndex + 1} / ${modulesData.length}`;
+
+            // Update Mobile Bottom Nav Highlight
+            [0, 1, 2, 4, 6, 7].forEach(id => {
+                const el = document.getElementById(`mob-nav-${id}`);
+                if (el) {
+                    el.className = `flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg ${
+                        currentModuleIndex === id ? 'text-amber-400 font-bold' : 'text-slate-400'
+                    }`;
+                }
+            });
+        }
+
+        function switchModule(index) {
+            if (index < 0 || index >= modulesData.length) return;
+            currentModuleIndex = index;
+            visitedModules.add(index);
+
+            document.querySelectorAll('.module-section').forEach((sec, idx) => {
+                if (idx === index) {
+                    sec.classList.remove('hidden');
+                } else {
+                    sec.classList.add('hidden');
+                }
+            });
+
+            renderNavigation();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function navigateModule(delta) {
+            if (currentModuleIndex + delta >= 0 && currentModuleIndex + delta < modulesData.length) {
+                switchModule(currentModuleIndex + delta);
+            }
+        }
+
+        // ==========================================
+        // MODULE 0: News Cases Toggle
+        // ==========================================
+        function toggleCaseAnswer(id) {
+            const box = document.getElementById(`case-ans-${id}`);
+            box.classList.toggle('hidden');
+        }
+
+        // ==========================================
+        // MODULE 1: Ohm's Law & Physiology Calculator
+        // ==========================================
+        function setMod1Resistance(rVal) {
+            document.getElementById('mod1RSlider').value = rVal;
+            updateMod1Calc();
+        }
+
+        function updateMod1Calc() {
+            const r = parseFloat(document.getElementById('mod1RSlider').value);
+            const v = 230;
+            const currentAmp = v / r;
+            const currentMa = currentAmp * 1000;
+
+            document.getElementById('mod1RDisplay').textContent = `${r.toLocaleString()} Ω`;
+            document.getElementById('mod1CurrentValue').textContent = `${currentMa.toFixed(2)} mA`;
+            document.getElementById('mod1EquationText').textContent = `I = 230 V / ${r.toLocaleString()} Ω = ${currentAmp.toFixed(4)} A`;
+
+            const badge = document.getElementById('mod1DangerBadge');
+            const desc = document.getElementById('mod1PhysiologyDesc');
+            const valEl = document.getElementById('mod1CurrentValue');
+
+            if (currentMa < 2) {
+                valEl.className = "text-3xl sm:text-4xl font-mono-tech font-bold text-emerald-400";
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-heading font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/40";
+                badge.textContent = "ปลอดภัย (Threshold of Perception)";
+                desc.textContent = "เริ่มรับรู้ถึงกระแสไฟฟ้า รู้สึกซ่าๆ บริเวณนิ้วมือที่สัมผัส ไม่เกิดอันตรายต่อระบบประสาทและหัวใจ";
+            } else if (currentMa < 10) {
+                valEl.className = "text-3xl sm:text-4xl font-mono-tech font-bold text-sky-400";
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-heading font-bold bg-sky-500/20 text-sky-400 border border-sky-500/40";
+                badge.textContent = "เริ่มมีอันตราย (Let-go Current)";
+                desc.textContent = "กล้ามเนื้อกระตุกและเกิดอาการเจ็บปวด แต่ระบบประสาทยังสั่งการให้สะบัดมือหลุดออกจากสายไฟเองได้";
+            } else if (currentMa < 30) {
+                valEl.className = "text-3xl sm:text-4xl font-mono-tech font-bold text-amber-400";
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-heading font-bold bg-amber-500/20 text-amber-400 border border-amber-500/40";
+                badge.textContent = "อันตรายสูง (กล้ามเนื้อเกร็งค้าง)";
+                desc.textContent = "กล้ามเนื้อหดเกร็งอย่างรุนแรงจนไม่สามารถแบมือปล่อยสายไฟเองได้ ระบบหายใจเริ่มติดขัดหากสัมผัสนาน";
+            } else if (currentMa <= 100) {
+                valEl.className = "text-3xl sm:text-4xl font-mono-tech font-bold text-orange-400";
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-heading font-bold bg-orange-500/20 text-orange-400 border border-orange-500/40";
+                badge.textContent = "วิกฤต (จุดตัดของเครื่อง RCD 30mA)";
+                desc.textContent = "กะบังลมเป็นอัมพาต ระบบทางเดินหายใจหยุดทำงาน และหัวใจเริ่มเต้นผิดจังหวะอย่างรุนแรง";
+            } else {
+                valEl.className = "text-3xl sm:text-4xl font-mono-tech font-bold text-red-400";
+                badge.className = "px-2.5 py-0.5 rounded-full text-xs font-heading font-bold bg-red-500/20 text-red-400 border border-red-500/40";
+                badge.textContent = "เสียชีวิตภายในไม่กี่วินาที";
+                desc.textContent = "เกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) หัวใจหยุดสูบฉีดเลือด เนื้อเยื่อไหม้เกรียม";
+            }
+        }
+
+        // ==========================================
+        // MODULE 2: Wire Color Standard Inspector
+        // ==========================================
+        function selectWireInfo(type) {
+            const box = document.getElementById('wireDetailBox');
+            ['L', 'N', 'PE'].forEach(w => {
+                const btn = document.getElementById(`wire-btn-${w}`);
+                btn.classList.remove('border-amber-500', 'border-sky-500', 'border-emerald-500');
+                btn.classList.add('border-slate-700');
+            });
+
+            if (type === 'L') {
+                document.getElementById('wire-btn-L').classList.replace('border-slate-700', 'border-amber-500');
+                box.innerHTML = `<strong class="text-amber-400 font-heading">ข้อควรจำสำหรับสาย Line (ฉนวนสีน้ำตาล):</strong> มีศักดิ์ไฟฟ้า 230 V เทียบกับดิน เมื่อใช้ไขควงเช็คไฟแตะจะมีไฟติดสว่าง สวิตช์และเบรกเกอร์ต้องตัดที่สายนี้เสมอ`;
+            } else if (type === 'N') {
+                document.getElementById('wire-btn-N').classList.replace('border-slate-700', 'border-sky-500');
+                box.innerHTML = `<strong class="text-sky-400 font-heading">ข้อควรจำสำหรับสาย Neutral (ฉนวนสีฟ้า):</strong> ทำหน้าที่เป็นทางไหลกลับของกระแสไฟฟ้า แม้ปกติจะมีศักดิ์ใกล้เคียง 0 V แต่ห้ามประมาทสัมผัสด้วยมือเปล่าขณะวงจรทำงาน เพราะหากสาย N ขาดปลายทาง จะมีไฟ 230 V ย้อนกลับมาได้`;
+            } else {
+                document.getElementById('wire-btn-PE').classList.replace('border-slate-700', 'border-emerald-500');
+                box.innerHTML = `<strong class="text-emerald-400 font-heading">ข้อควรจำสำหรับสายดิน PE (ฉนวนสีเขียวแถบเหลือง):</strong> ต่อกับโครงโลหะของเครื่องใช้ไฟฟ้าลงสู่หลักดินที่มีความต้านทานไม่เกิน 5 Ω เนื่องจากสายดินมีความต้านทานต่ำกว่ามนุษย์มาก กระแสไฟรั่วจึงไหลลงดินแทนที่จะไหลผ่านคน`;
+            }
+        }
+
+        // ==========================================
+        // MODULE 3: Test Lamp Simulator
+        // ==========================================
+        const testerState = { wire: 'L', finger: true, ground: 'normal' };
+
+        function updateTesterSim(key, val) {
+            testerState[key] = val;
+
+            // Update buttons UI
+            document.getElementById('tester-wire-L').className = testerState.wire === 'L'
+                ? "p-3 rounded-xl bg-amber-500/20 border-2 border-amber-500 text-amber-300 font-heading font-semibold text-sm flex items-center justify-center gap-2"
+                : "p-3 rounded-xl bg-slate-900 border-2 border-slate-700 text-slate-300 font-heading font-semibold text-sm flex items-center justify-center gap-2";
+            document.getElementById('tester-wire-N').className = testerState.wire === 'N'
+                ? "p-3 rounded-xl bg-sky-500/20 border-2 border-sky-500 text-sky-300 font-heading font-semibold text-sm flex items-center justify-center gap-2"
+                : "p-3 rounded-xl bg-slate-900 border-2 border-slate-700 text-slate-300 font-heading font-semibold text-sm flex items-center justify-center gap-2";
+
+            document.getElementById('tester-finger-yes').className = testerState.finger
+                ? "p-3 rounded-xl bg-emerald-500/20 border-2 border-emerald-500 text-emerald-300 font-heading font-semibold text-sm flex items-center justify-center gap-2"
+                : "p-3 rounded-xl bg-slate-900 border-2 border-slate-700 text-slate-300 font-heading font-semibold text-sm flex items-center justify-center gap-2";
+            document.getElementById('tester-finger-no').className = !testerState.finger
+                ? "p-3 rounded-xl bg-red-500/20 border-2 border-red-500 text-red-300 font-heading font-semibold text-sm flex items-center justify-center gap-2"
+                : "p-3 rounded-xl bg-slate-900 border-2 border-slate-700 text-slate-300 font-heading font-semibold text-sm flex items-center justify-center gap-2";
+
+            document.getElementById('tester-ground-normal').className = testerState.ground === 'normal'
+                ? "p-2.5 rounded-xl bg-sky-500/20 border-2 border-sky-500 text-sky-300 font-heading text-xs font-semibold"
+                : "p-2.5 rounded-xl bg-slate-900 border-2 border-slate-700 text-slate-300 font-heading text-xs font-semibold";
+            document.getElementById('tester-ground-insulated').className = testerState.ground === 'insulated'
+                ? "p-2.5 rounded-xl bg-amber-500/20 border-2 border-amber-500 text-amber-300 font-heading text-xs font-semibold"
+                : "p-2.5 rounded-xl bg-slate-900 border-2 border-slate-700 text-slate-300 font-heading text-xs font-semibold";
+
+            // Update SVG
+            document.getElementById('svgWireLabel').textContent = testerState.wire === 'L' ? 'L:230V' : 'N:0V';
+            document.getElementById('svgWireDot').setAttribute('fill', testerState.wire === 'L' ? '#EF4444' : '#38BDF8');
+            document.getElementById('svgFingerGroup').style.opacity = testerState.finger ? '1' : '0.15';
+
+            const glow = document.getElementById('svgNeonGlow');
+            const core = document.getElementById('svgNeonCore');
+            const title = document.getElementById('testerStatusTitle');
+            const desc = document.getElementById('testerStatusDesc');
+
+            if (testerState.wire === 'N') {
+                glow.setAttribute('opacity', '0');
+                core.setAttribute('fill', '#334155');
+                title.textContent = "สถานะ: หลอดไฟไม่สว่าง (สาย Neutral ศักย์ไฟฟ้า ~0V)";
+                title.className = "font-heading font-bold text-sky-400";
+                desc.textContent = "สายนิวทรัลไม่มีความต่างศักย์เทียบกับดิน จึงไม่มีกระแสไหลผ่านไขควงเช็คไฟ";
+            } else if (!testerState.finger) {
+                glow.setAttribute('opacity', '0');
+                core.setAttribute('fill', '#334155');
+                title.textContent = "สถานะ: หลอดไฟไม่สว่าง! (อันตราย: มีไฟ 230V แต่ไม่แตะแป้นท้ายด้าม)";
+                title.className = "font-heading font-bold text-red-400";
+                desc.textContent = "ข้อผิดพลาดร้ายแรง! หากไม่ใช้นิ้วแตะแป้นโลหะท้ายด้าม วงจรจะไม่ครบลงดิน ทำให้หลอดนีออนไม่ติดทั้งที่มีไฟ 230V อยู่จริง";
+            } else if (testerState.ground === 'insulated') {
+                glow.setAttribute('opacity', '0.25');
+                core.setAttribute('fill', '#FDE047');
+                title.textContent = "สถานะ: หลอดไฟสว่างริบหรี่มาก! (ข้อจำกัดเมื่อยืนบนฉนวนสมบูรณ์)";
+                title.className = "font-heading font-bold text-amber-400";
+                desc.textContent = "เมื่อยืนบนฉนวนหนาและสวมรองเท้าเซฟตี้ กระแสไหลลงดินได้น้อยมาก (ผ่านเฉพาะค่าความจุไฟฟ้าแฝง) จึงควรใช้มัลติมิเตอร์หรือไขควงเช็คไฟแบบไม่สัมผัสควบคู่กัน";
+            } else {
+                glow.setAttribute('opacity', '0.95');
+                core.setAttribute('fill', '#FEF08A');
+                title.textContent = "สถานะ: หลอดนีออนสว่างชัดเจน! (ตรวจพบสายมีไฟ Line 230V)";
+                title.className = "font-heading font-bold text-emerald-400";
+                desc.textContent = "ใช้งานถูกวิธี! ตัวต้านทาน 1 MΩ ภายในจำกัดกระแสให้เหลือระดับไมโครแอมแปร์ที่ปลอดภัย ไหลผ่านนิ้วลงดินทำให้หลอดสว่าง";
+            }
+        }
+
+        // ==========================================
+        // MODULE 4: 5 Golden Rules Interactive Sequence
+        // ==========================================
+        let currentGoldenStep = 0;
+
+        function completeGoldenRule(step) {
+            const toast = document.getElementById('goldenRuleToast');
+            if (step !== currentGoldenStep + 1) {
+                toast.classList.remove('hidden');
+                toast.innerHTML = `<i class="ph-fill ph-warning-circle mr-1"></i> <strong>ผิดลำดับความปลอดภัย!</strong> คุณต้องปฏิบัติขั้นตอนที่ ${currentGoldenStep + 1} ให้เรียบร้อยก่อน จึงจะทำขั้นตอนที่ ${step} ได้`;
+                return;
+            }
+
+            toast.classList.add('hidden');
+            currentGoldenStep = step;
+
+            const card = document.getElementById(`gr-card-${step}`);
+            const btn = document.getElementById(`gr-btn-${step}`);
+            card.className = "p-4 rounded-2xl bg-emerald-950/30 border-2 border-emerald-500/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition";
+            btn.className = "shrink-0 px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-heading font-bold text-xs sm:text-sm flex items-center gap-1.5";
+            btn.innerHTML = `<i class="ph-bold ph-check"></i> ปฏิบัติสำเร็จ`;
+
+            if (step < 5) {
+                const nextCard = document.getElementById(`gr-card-${step + 1}`);
+                const nextBtn = document.getElementById(`gr-btn-${step + 1}`);
+                nextCard.className = "p-4 rounded-2xl bg-slate-900 border-2 border-amber-500/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition";
+                nextBtn.className = "shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-heading font-bold text-xs sm:text-sm transition";
+                document.getElementById('goldenRuleStatusText').textContent = `ผ่านขั้นตอนที่ ${step}/5 แล้ว -> ไปยังขั้นตอนที่ ${step + 1}`;
+            } else {
+                document.getElementById('goldenRuleStatusText').innerHTML = `<span class="text-emerald-400 font-bold">ยอดเยี่ยม! ปฏิบัติครบทั้ง 5 ขั้นตอนความปลอดภัยทางวิศวกรรม</span>`;
+            }
+        }
+
+        function resetGoldenRules() {
+            currentGoldenStep = 0;
+            document.getElementById('goldenRuleToast').classList.add('hidden');
+            document.getElementById('goldenRuleStatusText').textContent = "รอเริ่มต้นขั้นตอนที่ 1";
+            const labels = [
+                "สับเมนเบรกเกอร์ OFF",
+                "ติดป้ายเตือน LOTO",
+                "วัดเช็กไฟซ้ำ 3 ขั้นตอน",
+                "ปฏิบัติงานตามกฎมือเดียว",
+                "วัดเช็กลัดวงจร & จ่ายไฟ"
+            ];
+            for (let i = 1; i <= 5; i++) {
+                const card = document.getElementById(`gr-card-${i}`);
+                const btn = document.getElementById(`gr-btn-${i}`);
+                btn.textContent = labels[i - 1];
+                if (i === 1) {
+                    card.className = "p-4 rounded-2xl bg-slate-900 border-2 border-amber-500/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition";
+                    btn.className = "shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-heading font-bold text-xs sm:text-sm transition";
+                } else {
+                    card.className = "p-4 rounded-2xl bg-slate-900/60 border border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition opacity-75";
+                    btn.className = "shrink-0 px-4 py-2.5 rounded-xl bg-slate-700 text-slate-300 font-heading font-bold text-xs sm:text-sm transition";
+                }
+            }
+        }
+
+        // ==========================================
+        // MODULE 5: Emergency Rescue & CPR Metronome
+        // ==========================================
+        const rescueStepsData = [
+            {
+                badge: "การตัดสินใจขั้นที่ 1 จาก 3 : การแยกผู้ประสบเหตุออกจากวงจรไฟฟ้า",
+                question: "เพื่อนกำลังถูกกระแสไฟฟ้าดูดมือกำสายไฟพัดลมที่ชำรุดแน่น คุณควรทำอย่างไรเป็นอันดับแรก?",
+                options: [
+                    { text: "รีบวิ่งเข้าไปดึงแขนเพื่อนออกอย่างรวดเร็วที่สุดก่อนที่หัวใจจะหยุดเต้น", correct: false, feedback: "อันตรายถึงชีวิต! การจับตัวผู้ถูกไฟดูดด้วยมือเปล่าจะทำให้กระแสไฟฟ้าไหลผ่านตัวคุณลงดิน กลายเป็นผู้เสียชีวิตรายที่สองทันที" },
+                    { text: "ถอดปลั๊กพัดลมออก หรือยืนบนที่แห้งแล้วใช้ไม้แห้ง/ผ้าขาวม้าแห้งเขี่ยสายไฟออกจากตัวเพื่อน", correct: true, feedback: "ถูกต้อง! ต้องตัดแหล่งจ่ายไฟหรือใช้วัสดุที่เป็นฉนวนแห้งสนิท (ไม้แห้ง ท่อ PVC แห้ง ผ้าแห้ง) แยกผู้บาดเจ็บออกจากกระแสไฟฟ้าก่อนเสมอ" },
+                    { text: "ใช้ท่อเหล็กหรือร่มปลายโลหะเขี่ยสายไฟออกจากมือเพื่อน", correct: false, feedback: "ผิด! โลหะเป็นตัวนำไฟฟ้าชั้นดี กระแสไฟจะวิ่งผ่านท่อเหล็กเข้าสู่มือคุณทันที" }
+                ]
+            },
+            {
+                badge: "การตัดสินใจขั้นที่ 2 จาก 3 : การประเมินอาการและแจ้งเหตุฉุกเฉิน",
+                question: "เมื่อแยกเพื่อนออกจากสายไฟได้ปลอดภัยแล้ว พบว่าเพื่อนหมดสติและไม่หายใจ คุณต้องทำอย่างไร?",
+                options: [
+                    { text: "ตบไหล่เรียกสติ โทรแจ้งสายด่วนกู้ชีพ 1669 ทันที และให้คนไปนำเครื่อง AED มา", correct: true, feedback: "ถูกต้อง! ผู้ถูกไฟดูดที่หยุดหายใจต้องการระบบการแพทย์ฉุกเฉิน 1669 และเครื่องกระตุกหัวใจไฟฟ้าอัตโนมัติ (AED) เร็วที่สุด" },
+                    { text: "เอาน้ำเย็นสาดหน้าและเขย่าตัวแรงๆ เพื่อให้ฟื้นคืนสติ", correct: false, feedback: "ผิด! การสาดน้ำหรือเสียเวลาเขย่าตัวทำให้สมองขาดออกซิเจนเกิน 4 นาทีจนเสียชีวิตได้" }
+                ]
+            },
+            {
+                badge: "การตัดสินใจขั้นที่ 3 จาก 3 : การช่วยฟื้นคืนชีพ (CPR + AED)",
+                question: "ระหว่างรอรถพยาบาล 1669 คุณต้องทำการกดหน้าอก CPR ด้วยอัตราเร็วและความลึกเท่าใดตามมาตรฐานสากล?",
+                options: [
+                    { text: "กดหน้าอกเร็ว 60 ครั้ง/นาที ลึกประมาณ 2 เซนติเมตร", correct: false, feedback: "ช้าและตื้นเกินไป! ไม่สามารถบีบเลือดจากหัวใจไปเลี้ยงสมองได้เพียงพอ" },
+                    { text: "กดหน้าอกลึก 5 – 6 เซนติเมตร ด้วยความเร็ว 100 – 120 ครั้ง/นาที ควบคู่กับการติดแผ่นนำไฟฟ้าเครื่อง AED", correct: true, feedback: "ยอดเยี่ยม! การกดหน้าอกลึก 5-6 ซม. ที่ 100-120 ครั้ง/นาที ร่วมกับการช็อกไฟฟ้าด้วยเครื่อง AED คือวิธีเดียวที่กู้ภาวะหัวใจห้องล่างเต้นพลิ้ว (VF) จากการถูกไฟดูดได้" }
+                ]
+            }
+        ];
+
+        let currentRescueIdx = 0;
+
+        function renderRescueScenario() {
+            const data = rescueStepsData[currentRescueIdx];
+            document.getElementById('rescueStepBadge').textContent = data.badge;
+            document.getElementById('rescueQuestionTitle').textContent = data.question;
+            const grid = document.getElementById('rescueOptionsGrid');
+            const fb = document.getElementById('rescueFeedbackBox');
+            fb.className = "hidden";
+            grid.innerHTML = '';
+
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.onclick = () => selectRescueOption(opt.correct, opt.feedback);
+                btn.className = "p-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-left text-xs sm:text-sm text-white font-heading transition flex items-center gap-3";
+                btn.innerHTML = `<span class="w-6 h-6 rounded-full bg-slate-900 border border-slate-600 flex items-center justify-center font-mono-tech text-xs shrink-0">${idx + 1}</span><span>${opt.text}</span>`;
+                grid.appendChild(btn);
+            });
+        }
+
+        function selectRescueOption(isCorrect, feedbackText) {
+            const fb = document.getElementById('rescueFeedbackBox');
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                fb.className = "p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/50 text-emerald-200 text-xs sm:text-sm space-y-2";
+                fb.innerHTML = `
+                    <div class="font-heading font-bold text-emerald-400 flex items-center gap-1.5"><i class="ph-fill ph-check-circle text-lg"></i> ตัดสินใจถูกต้อง!</div>
+                    <p>${feedbackText}</p>
+                    ${currentRescueIdx < rescueStepsData.length - 1
+                        ? `<button onclick="nextRescueStep()" class="mt-2 px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-heading font-bold text-xs">ไปสถานการณ์ขั้นถัดไป</button>`
+                        : `<div class="font-heading font-bold text-amber-300 pt-1">ภารกิจสำเร็จ! คุณผ่านการฝึกขั้นตอนการกู้ชีพผู้ประสบภัยทางไฟฟ้าครบทุกขั้นตอน</div>`
+                    }
+                `;
+            } else {
+                fb.className = "p-4 rounded-xl bg-red-500/20 border border-red-500/50 text-red-200 text-xs sm:text-sm space-y-1";
+                fb.innerHTML = `<div class="font-heading font-bold text-red-400 flex items-center gap-1.5"><i class="ph-fill ph-warning-octagon text-lg"></i> อันตราย! เลือกใหม่อีกครั้ง</div><p>${feedbackText}</p>`;
+            }
+        }
+
+        function nextRescueStep() {
+            currentRescueIdx++;
+            renderRescueScenario();
+        }
+
+        function resetRescueScenario() {
+            currentRescueIdx = 0;
+            renderRescueScenario();
+        }
+
+        // CPR Audio & Visual Metronome (110 BPM)
+        let cprInterval = null;
+        let audioCtx = null;
+
+        function toggleCprMetronome() {
+            const btn = document.getElementById('cprToggleBtn');
+            const pulse = document.getElementById('cprVisualPulse');
+
+            if (cprInterval) {
+                clearInterval(cprInterval);
+                cprInterval = null;
+                btn.innerHTML = `<i class="ph-fill ph-play"></i> เปิดจังหวะ CPR (110 BPM)`;
+                btn.className = "shrink-0 px-4 py-2.5 rounded-xl bg-red-500 hover:bg-red-400 text-white font-heading font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition";
+                return;
+            }
+
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+
+            btn.innerHTML = `<i class="ph-fill ph-stop"></i> หยุดจังหวะ CPR`;
+            btn.className = "shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-heading font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition";
+
+            const intervalMs = (60 / 110) * 1000; // ~545ms
+            cprInterval = setInterval(() => {
+                // Visual beat
+                pulse.style.transform = "scale(1.28)";
+                setTimeout(() => { pulse.style.transform = "scale(1)"; }, 140);
+
+                // Short WebAudio beep
+                if (audioCtx) {
+                    try {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+                        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start();
+                        osc.stop(audioCtx.currentTime + 0.07);
+                    } catch (e) {}
+                }
+            }, intervalMs);
+        }
+
+        // ==========================================
+        // MODULE 6: Interactive Ohm's Law Virtual Lab
+        // ==========================================
+        const labState = {
+            voltage: 230,
+            rBody: 800,
+            hasGround: false,
+            hasRcd: false
+        };
+
+        function setLabVoltage(v) {
+            labState.voltage = v;
+            updateVirtualLab();
+        }
+
+        function setLabResistance(r) {
+            labState.rBody = r;
+            updateVirtualLab();
+        }
+
+        function toggleLabGround() {
+            labState.hasGround = !labState.hasGround;
+            updateVirtualLab();
+        }
+
+        function toggleLabRcd() {
+            labState.hasRcd = !labState.hasRcd;
+            updateVirtualLab();
+        }
+
+        function applyLabPreset(preset) {
+            if (preset === 'heater_fatal') {
+                labState.voltage = 230;
+                labState.rBody = 800;
+                labState.hasGround = false;
+                labState.hasRcd = false;
+            } else if (preset === 'cooler_saved') {
+                labState.voltage = 230;
+                labState.rBody = 800;
+                labState.hasGround = true;
+                labState.hasRcd = true;
+            } else if (preset === 'sweaty_hand') {
+                labState.voltage = 230;
+                labState.rBody = 2500;
+                labState.hasGround = false;
+                labState.hasRcd = false;
+            } else if (preset === 'classroom_12v') {
+                labState.voltage = 12;
+                labState.rBody = 2500;
+                labState.hasGround = false;
+                labState.hasRcd = false;
+            }
+            updateVirtualLab();
+        }
+
+        function updateVirtualLab() {
+            // Update Voltage Button Highlights
+            [12, 24, 110, 230, 380].forEach(v => {
+                const btn = document.getElementById(`v-btn-${v}`);
+                btn.className = labState.voltage === v
+                    ? "py-2 rounded-lg bg-amber-500 text-slate-950 font-mono-tech text-xs font-bold shadow"
+                    : "py-2 rounded-lg bg-slate-900 border border-slate-700 font-mono-tech text-xs font-bold text-slate-300 hover:border-amber-400";
+            });
+
+            // Update Resistance Button Highlights
+            [100000, 15000, 2500, 800].forEach(r => {
+                const btn = document.getElementById(`r-btn-${r}`);
+                const active = labState.rBody === r;
+                btn.className = active
+                    ? "p-2.5 rounded-xl bg-amber-500/20 border-2 border-amber-500 text-left flex justify-between items-center transition"
+                    : "p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-left flex justify-between items-center hover:border-slate-500 transition";
+            });
+
+            // Update Switches
+            const gBtn = document.getElementById('labGroundSwitch');
+            gBtn.textContent = labState.hasGround ? "ON (มีสายดิน 2Ω)" : "OFF (ไม่มี)";
+            gBtn.className = labState.hasGround
+                ? "px-3.5 py-2 rounded-lg bg-emerald-500 text-slate-950 font-mono-tech text-xs font-bold transition shadow"
+                : "px-3.5 py-2 rounded-lg bg-slate-700 text-slate-300 font-mono-tech text-xs font-bold transition";
+
+            const rcdBtn = document.getElementById('labRcdSwitch');
+            rcdBtn.textContent = labState.hasRcd ? "ON (เปิด RCD 30mA)" : "OFF (ไม่มี)";
+            rcdBtn.className = labState.hasRcd
+                ? "px-3.5 py-2 rounded-lg bg-sky-500 text-slate-950 font-mono-tech text-xs font-bold transition shadow"
+                : "px-3.5 py-2 rounded-lg bg-slate-700 text-slate-300 font-mono-tech text-xs font-bold transition";
+
+            // Physics Calculation
+            // When Ground PE (R_pe = 2 Ω) is connected to the appliance chassis, voltage divider with source impedance (R_source_wire = 1.5 Ω) drops touch voltage drastically, and fault current spikes
+            let touchVoltage = labState.voltage;
+            let peCurrentAmp = 0;
+
+            if (labState.hasGround) {
+                const rLine = 1.5;
+                const rPe = 2.0;
+                touchVoltage = labState.voltage * (rPe / (rLine + rPe));
+                peCurrentAmp = touchVoltage / rPe;
+            }
+
+            const bodyCurrentAmp = touchVoltage / labState.rBody;
+            const bodyCurrentMa = bodyCurrentAmp * 1000;
+            const totalLeakageMa = (bodyCurrentAmp + peCurrentAmp) * 1000;
+
+            const rcdTripped = labState.hasRcd && (totalLeakageMa >= 30);
+            const mcbTripped = peCurrentAmp >= 16; // MCB trips only if ground fault > 16A (i.e., when PE is present at high voltage)
+
+            // Update Top Readouts
+            document.getElementById('labVLabel').textContent = `${labState.voltage} V`;
+            document.getElementById('svgSourceVoltageText').textContent = `${labState.voltage} V`;
+            document.getElementById('svgHumanRLabel').textContent = `R = ${labState.rBody.toLocaleString()} Ω`;
+
+            document.getElementById('labTouchVoltage').textContent = `${touchVoltage.toFixed(1)} V`;
+            document.getElementById('labBodyCurrent').textContent = `${bodyCurrentMa.toFixed(2)} mA`;
+            document.getElementById('labGroundCurrent').textContent = `${peCurrentAmp.toFixed(1)} A`;
+
+            // Update SVG Elements
+            const peGroup = document.getElementById('svgPeGroup');
+            const animPe = document.getElementById('svgAnimPe');
+            const animBody = document.getElementById('svgAnimBody');
+            const heartDot = document.getElementById('svgHeartDot');
+            const svgMcb = document.getElementById('svgMcbStatus');
+            const svgRcd = document.getElementById('svgRcdStatus');
+
+            peGroup.setAttribute('opacity', labState.hasGround ? '1' : '0.2');
+            if (labState.hasGround) {
+                animPe.classList.remove('hidden');
+            } else {
+                animPe.classList.add('hidden');
+            }
+
+            svgMcb.textContent = mcbTripped ? "MCB 16A: TRIP (ตัดจากสายดิน)" : "MCB 16A: ON (ไม่ตัด!)";
+            svgMcb.setAttribute('fill', mcbTripped ? '#10B981' : '#F59E0B');
+
+            if (!labState.hasRcd) {
+                svgRcd.textContent = "RCD 30mA: ไม่ได้ติดตั้ง";
+                svgRcd.setAttribute('fill', '#94A3B8');
+            } else if (rcdTripped) {
+                svgRcd.textContent = "RCD 30mA: TRIP ภายใน 0.04s!";
+                svgRcd.setAttribute('fill', '#10B981');
+            } else {
+                svgRcd.textContent = "RCD 30mA: เฝ้าระวัง (<30mA)";
+                svgRcd.setAttribute('fill', '#38BDF8');
+            }
+
+            // Verdict Banner Logic
+            const banner = document.getElementById('labVerdictBanner');
+            const vTitle = document.getElementById('labVerdictTitle');
+            const vBadge = document.getElementById('labBreakerBadge');
+            const vDesc = document.getElementById('labVerdictDesc');
+
+            if (rcdTripped) {
+                banner.className = "p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/50 space-y-1.5";
+                vTitle.className = "font-heading font-bold text-base text-emerald-400 flex items-center gap-2";
+                vTitle.innerHTML = `<i class="ph-fill ph-shield-check text-xl"></i> รอดชีวิต! เครื่องตัดไฟรั่ว RCD ตัดวงจรภายใน 0.04 วินาที`;
+                vBadge.className = "text-xs font-mono-tech px-2 py-0.5 rounded bg-emerald-500/30 text-emerald-200 font-bold";
+                vBadge.textContent = "RCD 30mA ตัดไฟทันเวลา!";
+                vDesc.innerHTML = labState.hasGround
+                    ? `มีทั้ง<strong>สายดิน (PE)</strong> และ <strong>RCD 30mA</strong> กระแสไฟรั่วไหลลงสายดินและทำให้ RCD ดีดตัดไฟทันทีภายใน 0.04 วินาที ร่างกายผู้สัมผัสจึงปลอดภัย 100%`
+                    : `แม้ไม่มีสายดิน แต่เมื่อกระแสเริ่มไหลผ่านร่างกายเกิน <span class="font-mono-tech font-bold">30 mA</span> เครื่อง RCD ตรวจจับผลต่างกระแสและตัดวงจรภายใน 0.04 วินาที ก่อนที่หัวใจจะเต้นพลิ้ว (แต่ผู้สัมผัสยังสะดุ้งถูกไฟดูดชั่วขณะ จึงควรติดสายดินควบคู่เสมอ)`;
+                heartDot.setAttribute('fill', '#10B981');
+                heartDot.className.baseVal = "animate-heartbeat";
+                animBody.setAttribute('stroke', '#10B981');
+            } else if (bodyCurrentMa < 2) {
+                banner.className = "p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/50 space-y-1.5";
+                vTitle.className = "font-heading font-bold text-base text-emerald-400 flex items-center gap-2";
+                vTitle.innerHTML = `<i class="ph-fill ph-check-circle text-xl"></i> ปลอดภัย (กระแสต่ำกว่า 2 mA)`;
+                vBadge.className = "text-xs font-mono-tech px-2 py-0.5 rounded bg-slate-700 text-slate-200";
+                vBadge.textContent = `I = ${bodyCurrentMa.toFixed(2)} mA`;
+                vDesc.innerHTML = `เนื่องจากแรงดันไฟฟ้าต่ำ หรือความต้านทานร่างกายสูงมาก (สวมรองเท้าเซฟตี้/ผิวแห้ง) กระแสไฟฟ้าที่ไหลผ่านร่างกายจึงมีค่าเพียง <span class="font-mono-tech font-bold">${bodyCurrentMa.toFixed(2)} mA</span> ไม่เป็นอันตรายต่อหัวใจ`;
+                heartDot.setAttribute('fill', '#10B981');
+                heartDot.className.baseVal = "animate-heartbeat";
+                animBody.setAttribute('stroke', '#38BDF8');
+            } else if (bodyCurrentMa < 30) {
+                banner.className = "p-4 rounded-xl bg-amber-500/15 border border-amber-500/50 space-y-1.5";
+                vTitle.className = "font-heading font-bold text-base text-amber-400 flex items-center gap-2";
+                vTitle.innerHTML = `<i class="ph-fill ph-warning text-xl"></i> อันตราย! กล้ามเนื้อกระตุกและหดเกร็งค้าง (${bodyCurrentMa.toFixed(1)} mA)`;
+                vBadge.className = "text-xs font-mono-tech px-2 py-0.5 rounded bg-amber-500/30 text-amber-200 font-bold";
+                vBadge.textContent = "MCB 16A ไม่ตัด!";
+                vDesc.innerHTML = `กระแสไฟฟ้า <span class="font-mono-tech font-bold">${bodyCurrentMa.toFixed(1)} mA</span> ทำให้กล้ามเนื้อมือหดเกร็งจนปล่อยมือออกจากเครื่องใช้ไฟฟ้าไม่ได้ หากสัมผัสนานต่อเนื่องจะทำให้ระบบหายใจติดขัด`;
+                heartDot.setAttribute('fill', '#F59E0B');
+                heartDot.className.baseVal = "animate-heartbeat";
+                animBody.setAttribute('stroke', '#F59E0B');
+            } else {
+                banner.className = "p-4 rounded-xl bg-red-500/15 border border-red-500/50 space-y-1.5";
+                vTitle.className = "font-heading font-bold text-base text-red-400 flex items-center gap-2";
+                vTitle.innerHTML = `<i class="ph-fill ph-skull text-xl"></i> อันตรายถึงชีวิต! หัวใจเต้นพลิ้ว (${bodyCurrentMa.toFixed(1)} mA)`;
+                vBadge.className = "text-xs font-mono-tech px-2 py-0.5 rounded bg-red-500/30 text-red-200 font-bold";
+                vBadge.textContent = "MCB 16A ไม่ตัดวงจร!";
+                vDesc.innerHTML = `กระแสไฟฟ้าไหลผ่านร่างกายสูงถึง <span class="font-mono-tech font-bold">${bodyCurrentMa.toFixed(1)} mA</span> เกินจุดวิกฤต 30 mA ทำให้กะบังลมเป็นอัมพาตและหัวใจห้องล่างเต้นพลิ้ว (VF) เสียชีวิตภายในไม่กี่วินาที ขณะที่เบรกเกอร์ MCB 16A ไม่ตัดเพราะกระแสยังไม่ถึง 16,000 mA!`;
+                heartDot.setAttribute('fill', '#EF4444');
+                heartDot.className.baseVal = "animate-vfib";
+                animBody.setAttribute('stroke', '#EF4444');
+            }
+        }
+
+        // ==========================================
+        // MODULE 7: 10-Question Analytical Quiz
+        // ==========================================
+        const quizQuestions = [
+            {
+                q: "1. ข้อใดกล่าวถูกต้องที่สุดตามหลักวิศวกรรมไฟฟ้าเกี่ยวกับสาเหตุที่ทำให้มนุษย์เสียชีวิตเมื่อถูกไฟฟ้าดูด?",
+                options: [
+                    "แรงดันไฟฟ้า (Voltage) ยิ่งสูงจะทำลายเซลล์ผิวหนังโดยไม่ขึ้นกับความต้านทานของร่างกาย",
+                    "ปริมาณกระแสไฟฟ้า (Current: mA) ที่ไหลผ่านหัวใจและระยะเวลาที่สัมผัส ซึ่งแปรผกผันกับความต้านทานของร่างกายตามกฎของโอห์ม (I = V/R)",
+                    "ความถี่ของไฟฟ้ากระแสสลับ 50 Hz เพียงอย่างเดียวโดยไม่ขึ้นกับปริมาณกระแสไฟฟ้า",
+                    "กำลังไฟฟ้าของเครื่องใช้ไฟฟ้า (Watt) ยิ่งวัตต์สูงยิ่งดูดแรงแม้จะมีสายดิน"
+                ],
+                answer: 1,
+                explanation: "ตามกฎของโอห์ม (I = V/R) และมาตรฐาน IEC 60479-1 ปริมาณกระแสไฟฟ้า (mA) ที่ไหลผ่านร่างกายและเวลาที่สัมผัสคือตัวแปรหลักที่ทำให้เกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation)"
+            },
+            {
+                q: "2. ถ้านักเรียนกำลังตัวเปียกน้ำ (ความต้านทานร่างกายลดลงเหลือ 1,000 Ω) แล้วเผลอสัมผัสโครงโลหะของเครื่องทำน้ำอุ่นที่มีไฟรั่ว 230 V โดยไม่มีสายดิน จะมีกระแสไฟฟ้าไหลผ่านร่างกายกี่มิลลิแอมแปร์ (mA) และส่งผลอย่างไร?",
+                options: [
+                    "2.3 mA รู้สึกซ่าๆ เพียงเล็กน้อย",
+                    "23 mA กล้ามเนื้อกระตุกแต่ยังปลอดภัย",
+                    "230 mA เกิดภาวะหัวใจห้องล่างเต้นพลิ้วและเสียชีวิตภายในไม่กี่วินาที",
+                    "2,300 mA เบรกเกอร์ MCB 16A จะตัดไฟทันที"
+                ],
+                answer: 2,
+                explanation: "คำนวณจาก I = V / R = 230 V / 1,000 Ω = 0.23 A หรือ 230 mA ซึ่งสูงกว่าเกณฑ์ 100 mA ทำให้เกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) เสียชีวิตทันที และกระแส 0.23 A ยังไม่ถึง 16 A ดังนั้น MCB 16A จึงไม่ตัด!"
+            },
+            {
+                q: "3. ตามมาตรฐานผลิตภัณฑ์อุตสาหกรรม มอก. 11-2553 รหัสสีของสายไฟฟ้าสำหรับระบบ 1 เฟส (สายมีไฟ L, สายนิวทรัล N, และสายดิน PE) ข้อใดถูกต้อง?",
+                options: [
+                    "L = สีดำ, N = สีเทา, PE = สีเขียว",
+                    "L = สีน้ำตาล, N = สีฟ้า, PE = สีเขียวแถบเหลือง",
+                    "L = สีแดง, N = สีดำ, PE = สีเหลือง",
+                    "L = สีฟ้า, N = สีน้ำตาล, PE = สีเขียวแถบเหลือง"
+                ],
+                answer: 1,
+                explanation: "มาตรฐาน มอก. 11-2553 (อ้างอิง IEC) กำหนดให้ สายมีไฟ (Line - L) ใช้ฉนวนสีน้ำตาล, สายนิวทรัล (Neutral - N) ใช้ฉนวนสีฟ้า, และสายดิน (PE) ใช้ฉนวนสีเขียวแถบเหลือง"
+            },
+            {
+                q: "4. เพราะเหตุใดเซอร์กิตเบรกเกอร์ย่อยธรรมดา (MCB) พิกัด 16 A จึงไม่สามารถช่วยชีวิตเมื่อมีคนถูกไฟดูดได้?",
+                options: [
+                    "เพราะ MCB ทำงานเฉพาะกับไฟฟ้ากระแสตรง (DC) เท่านั้น",
+                    "เพราะ MCB จะตัดวงจรเมื่อกระแสไหลเกิน 16 A (16,000 mA) แต่กระแสที่ดูดคนเสียชีวิตใช้เพียง 30 – 100 mA เท่านั้น",
+                    "เพราะ MCB ติดตั้งอยู่ที่สาย Neutral เท่านั้น",
+                    "เพราะ MCB ใช้เวลาในการตัดวงจรนานกว่า 10 นาที"
+                ],
+                answer: 1,
+                explanation: "MCB (Miniature Circuit Breaker) ออกแบบมาเพื่อป้องกันสายไฟไหม้จากกระแสไหลเกิน (Overload) หรือไฟฟ้าลัดวงจร (Short Circuit) ที่ระดับหลายแอมแปร์ จึงไม่รับรู้กระแสไฟรั่วผ่านตัวคนระดับมิลลิแอมแปร์"
+            },
+            {
+                q: "5. อุปกรณ์ป้องกันชนิดใดที่ออกแบบมาเพื่อป้องกันอันตรายจากไฟดูดมนุษย์โดยตรง และมีเกณฑ์การตัดวงจรตามมาตรฐานอย่างไร?",
+                options: [
+                    "ฟิวส์กระเบื้อง ตัดวงจรเมื่อกระแสเกิน 30 A",
+                    "เครื่องตัดไฟรั่ว (RCD / RCBO / ELCB) ตัดวงจรเมื่อมีกระแสรั่วไหลเกิน 30 mA ภายในเวลาไม่เกิน 0.04 วินาที",
+                    "สวิตช์แสงแดด (Photo Switch) ตัดไฟเมื่อไม่มีแสงสว่าง",
+                    "เบรกเกอร์เมน (Main MCB) พิกัด 63 A"
+                ],
+                answer: 1,
+                explanation: "เครื่องตัดไฟรั่ว (RCD/RCBO) ตรวจจับผลต่างของกระแสสาย L และ N หากรั่วไหลผ่านตัวคนหรือลงสายดินเกิน 30 mA จะตัดวงจรอย่างรวดเร็วภายใน 0.04 วินาที ก่อนที่หัวใจจะหยุดเต้น"
+            },
+            {
+                q: "6. ตามมาตรฐานการติดตั้งทางไฟฟ้าสำหรับประเทศไทย (วสท.) ค่าความต้านทานการต่อลงดินของหลักดินต้องมีค่าไม่เกินเท่าใด และทำไมกระแสไฟรั่วจึงเลือกไหลลงสายดินแทนที่จะไหลผ่านคน?",
+                options: [
+                    "ไม่เกิน 5 โอห์ม (Ω) เพราะสายดินมีความต้านทานต่ำกว่าร่างกายมนุษย์มาก กระแสจึงไหลผ่านทางที่มีความต้านทานต่ำกว่า",
+                    "ไม่เกิน 500 โอห์ม (Ω) เพื่อเก็บประจุไฟฟ้าไว้ในดิน",
+                    "ต้องมากกว่า 1,000,000 โอห์ม (1 MΩ) เพื่อกั้นไม่ให้ไฟไหลลงดิน",
+                    "ไม่เกิน 100 โอห์ม (Ω) เพื่อประหยัดค่าไฟฟ้า"
+                ],
+                answer: 0,
+                explanation: "มาตรฐาน วสท. กำหนดให้ความต้านทานการต่อลงดินต้องไม่เกิน 5 Ω ซึ่งต่ำกว่าความต้านทานของร่างกายมนุษย์ (500 - 100,000 Ω) หลายร้อยเท่า กระแสไฟฟ้ารั่วจึงไหลลงสู่ดินเกือบทั้งหมด"
+            },
+            {
+                q: "7. เมื่อใช้ไขควงเช็คไฟ (Test Lamp) แตะที่สาย Line (230 V) เพราะเหตุใดกระแสไฟฟ้าที่ไหลผ่านไขควงเช็คไฟเข้าสู่นิ้วมือของเราจึงไม่ทำอันตรายต่อร่างกาย?",
+                options: [
+                    "เพราะหลอดนีออนดูดกลืนแรงดันไฟฟ้าไว้ทั้งหมด",
+                    "เพราะด้ามจับเป็นพลาสติกจึงไม่มีกระแสไฟฟ้าไหลผ่านตัวเราเลย",
+                    "เพราะภายในไขควงเช็คไฟมีตัวต้านทานค่าสูงมาก (ระดับ 1 MΩ ขึ้นไป) ต่ออนุกรมอยู่ จึงจำกัดกระแสให้เหลือเพียงระดับไมโครแอมแปร์ที่ปลอดภัย",
+                    "เพราะไขควงเช็คไฟแปลงไฟฟ้ากระแสสลับเป็นคลื่นวิทยุ"
+                ],
+                answer: 2,
+                explanation: "ภายในไขควงเช็คไฟจะมีตัวต้านทานค่าสูงตั้งแต่ 1 MΩ (1,000,000 Ω) ขึ้นไป ทำให้กระแสที่ไหลผ่านนิ้วมือลงดินมีค่าต่ำมาก (ประมาณ 0.2 mA) ซึ่งปลอดภัยต่อมนุษย์แต่เพียงพอให้หลอดนีออนเรืองแสง"
+            },
+            {
+                q: "8. ทำไมในการซ่อมขั้วหลอดไฟเพดาน จึงมีกฎเหล็กว่า 'ห้ามปิดเฉพาะสวิตช์ไฟที่ผนัง แต่ต้องสับเบรกเกอร์วงจรย่อยหรือเมนเบรกเกอร์ลงเสมอ'?",
+                options: [
+                    "เพราะสวิตช์ไฟที่ผนังอาจถูกช่างต่อผิดมาตรฐานโดยไปตัดที่สาย Neutral (N) ทำให้สาย Line (L) ยังมีแรงดัน 230 V ค้างอยู่ที่ขั้วหลอดไฟแม้หลอดจะดับแล้ว",
+                    "เพื่อช่วยยืดอายุการใช้งานของสวิตช์ไฟ",
+                    "เพราะหลอดไฟเพดานสามารถผลิตกระแสไฟฟ้าเองได้เมื่อมืด",
+                    "เพราะสวิตช์ผนังตัดได้เฉพาะกระแสแต่ตัดแรงดันไม่ได้"
+                ],
+                answer: 0,
+                explanation: "ในอาคารหลายแห่ง ช่างเดินสายไฟผิดโดยนำสวิตช์ไปตัดที่สาย N แทนสาย L เมื่อปิดสวิตช์หลอดไฟจึงดับเพราะไม่ครบวงจร แต่สาย L ยังแช่ไฟ 230 V รออยู่ที่ขั้วหลอดไฟพร้อมดูดผู้ซ่อมได้ทันที"
+            },
+            {
+                q: "9. หลักการ 'ทดสอบเครื่องมือวัด -> วัดที่จุดปฏิบัติงานจริง -> ทดสอบเครื่องมือวัดซ้ำอีกครั้ง' (Test-Before-Touch) มีวัตถุประสงค์เพื่ออะไร?",
+                options: [
+                    "เพื่อเป็นการกระตุ้นแบตเตอรี่ของมัลติมิเตอร์",
+                    "เพื่อยืนยันว่าไขควงเช็คไฟหรือมัลติมิเตอร์ไม่ได้ชำรุดเสียหายในขณะที่เรากำลังวัดตรวจสอบว่าสายไฟไม่มีไฟแล้ว",
+                    "เพื่อลดค่าความต้านทานของสายไฟก่อนทำงาน",
+                    "เพื่อให้หลอดนีออนในไขควงเช็คไฟสว่างขึ้นกว่าเดิม"
+                ],
+                answer: 1,
+                explanation: "หากไขควงเช็คไฟหรือมัลติมิเตอร์เสีย หลอดไฟจะไม่ติดเมื่อนำไปแตะสายที่มีไฟ ทำให้ช่างเข้าใจผิดว่าตัดไฟแล้ว การนำไปวัดกับแหล่งที่ทราบแน่ชัดว่ามีไฟทั้งก่อนและหลังวัดจริงจึงช่วยป้องกันความผิดพลาดนี้"
+            },
+            {
+                q: "10. เมื่อพบเพื่อนถูกกระแสไฟฟ้าดูดหมดสติและหยุดหายใจ หลังจากตัดกระแสไฟฟ้าและแยกเพื่อนออกมาอย่างปลอดภัยแล้ว ขั้นตอนการกู้ชีพข้อใดถูกต้องที่สุด?",
+                options: [
+                    "อุ้มเพื่อนพาดบ่าแล้ววิ่งรอบสนามเพื่อให้ปอดขยายตัว",
+                    "โทรแจ้ง 1669 ทันที จากนั้นทำ CPR กดหน้าอกลึก 5-6 ซม. ที่ความเร็ว 100-120 ครั้ง/นาที ควบคู่กับการใช้เครื่องกระตุกหัวใจไฟฟ้าอัตโนมัติ (AED)",
+                    "ป้อนน้ำหวานและยาหอมเพื่อกระตุ้นการเต้นของหัวใจ",
+                    "รอจนกว่ารถพยาบาลจะมาถึงโดยห้ามแตะต้องตัวผู้บาดเจ็บ"
+                ],
+                answer: 1,
+                explanation: "กระแสไฟฟ้ามักทำให้หัวใจเกิดภาวะเต้นพลิ้ว (Ventricular Fibrillation) การกดหน้าอก CPR ทันทีเพื่อส่งเลือดไปเลี้ยงสมองควบคู่กับการใช้เครื่อง AED ช็อกไฟฟ้าจัดระเบียบคลื่นหัวใจ เป็นวิธีมาตรฐานสากลที่ช่วยชีวิตได้สูงสุด"
+            }
+        ];
+
+        let userQuizAnswers = new Array(quizQuestions.length).fill(null);
+
+        function renderQuiz() {
+            const container = document.getElementById('quizQuestionsContainer');
+            container.innerHTML = '';
+
+            let score = 0;
+            let answeredCount = 0;
+
+            quizQuestions.forEach((item, qIdx) => {
+                const selected = userQuizAnswers[qIdx];
+                if (selected !== null) {
+                    answeredCount++;
+                    if (selected === item.answer) score++;
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-slate-800 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-lg";
+
+                let optionsHtml = '';
+                item.options.forEach((optText, oIdx) => {
+                    let btnStyle = "bg-slate-900 hover:bg-slate-700/70 border-slate-700 text-slate-200";
+                    let iconHtml = `<span class="w-6 h-6 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center font-mono-tech text-xs shrink-0">${String.fromCharCode(65 + oIdx)}</span>`;
+
+                    if (selected !== null) {
+                        if (oIdx === item.answer) {
+                            btnStyle = "bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold";
+                            iconHtml = `<i class="ph-fill ph-check-circle text-emerald-400 text-xl shrink-0"></i>`;
+                        } else if (oIdx === selected && selected !== item.answer) {
+                            btnStyle = "bg-red-500/20 border-red-500 text-red-200";
+                            iconHtml = `<i class="ph-fill ph-x-circle text-red-400 text-xl shrink-0"></i>`;
+                        } else {
+                            btnStyle = "bg-slate-900/40 border-slate-800 text-slate-500";
+                        }
+                    }
+
+                    optionsHtml += `
+                        <button onclick="answerQuiz(${qIdx}, ${oIdx})" ${selected !== null ? 'disabled' : ''} class="w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm transition flex items-start gap-3 ${btnStyle}">
+                            ${iconHtml}
+                            <span class="leading-relaxed">${optText}</span>
+                        </button>
+                    `;
+                });
+
+                const explanationHtml = selected !== null ? `
+                    <div class="p-4 rounded-xl ${selected === item.answer ? 'bg-emerald-950/50 border border-emerald-500/40' : 'bg-amber-950/40 border border-amber-500/40'} text-xs sm:text-sm space-y-1">
+                        <div class="font-heading font-bold ${selected === item.answer ? 'text-emerald-400' : 'text-amber-400'}">
+                            ${selected === item.answer ? '✓ ตอบถูกต้อง!' : '✗ คำตอบยังไม่ถูกต้อง'} — คำอธิบายทางวิชาการ:
+                        </div>
+                        <p class="text-slate-200 leading-relaxed">${item.explanation}</p>
+                    </div>
+                ` : '';
+
+                card.innerHTML = `
+                    <h4 class="font-heading font-bold text-sm sm:text-base text-white leading-snug">${item.q}</h4>
+                    <div class="space-y-2">${optionsHtml}</div>
+                    ${explanationHtml}
+                `;
+                container.appendChild(card);
+            });
+
+            document.getElementById('quizScoreTop').textContent = `${score} / ${quizQuestions.length}`;
+
+            const summaryBanner = document.getElementById('quizSummaryBanner');
+            if (answeredCount === quizQuestions.length) {
+                summaryBanner.classList.remove('hidden');
+                const pct = Math.round((score / quizQuestions.length) * 100);
+                document.getElementById('quizFinalScoreDisplay').textContent = `${score} / ${quizQuestions.length} (${pct}%)`;
+            } else {
+                summaryBanner.classList.add('hidden');
+            }
+        }
+
+        function answerQuiz(qIdx, oIdx) {
+            if (userQuizAnswers[qIdx] !== null) return;
+            userQuizAnswers[qIdx] = oIdx;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            userQuizAnswers = new Array(quizQuestions.length).fill(null);
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize all modules on load
+        window.onload = function () {
+            renderNavigation();
+            updateMod1Calc();
+            updateTesterSim('wire', 'L');
+            renderRescueScenario();
+            updateVirtualLab();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
