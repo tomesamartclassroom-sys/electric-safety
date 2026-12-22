@@ -285,7 +285,7 @@
                                 <div id="case-ans-2" class="hidden mt-3 p-3.5 rounded-xl bg-slate-900 border border-amber-500/40 text-xs sm:text-sm text-slate-200 space-y-1.5">
                                     <div class="font-heading font-bold text-amber-400">เฉลยกลไกทางฟิสิกส์และวิศวกรรม:</div>
                                     <p>1. <strong>ความต้านทานร่างกายลดฮวบ:</strong> ขณะอาบน้ำ ผิวหนังเปียกชุ่มและยืนเท้าเปล่าบนพื้นเปียก ค่า <span class="font-mono-tech text-amber-300">R</span> ลดจาก <span class="font-mono-tech">100,000 Ω</span> เหลือเพียง <span class="font-mono-tech text-red-400">500 - 800 Ω</span></p>
-                                    <p>2. <strong>กล้ามเนื้อเกร็งค้าง (Let-go threshold):</strong> กระแสกว่า <span class="font-mono-tech text-red-400">280 mA</span> พุ่งผ่านมือที่จับฝักบัวลงสู่เท้า ทำให้กล้ามเนื้อมือหดเกร็งกำฝักบัวแน่นปล่อยไม่ได้ และเกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) ทันที</p>
+                                    <p>2. <strong>กล้ามเนื้อเกร็งค้าง (Let-go threshold):</strong> กระแสกว่า <span class="font-mono-tech text-red-400">280 mA</span> พุ่งผ่านมือที่จับฝักบัวลงสู่เท้า ทำให้กล้ามเนื้อมือหดเกร็งกำฝักบัวแน่นปล่อยไม่ได้ และอาจเกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation)</p>
                                 </div>
                             </div>
                         </div>
@@ -416,10 +416,10 @@
                         <div class="md:col-span-7 space-y-2">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-heading uppercase text-slate-400">ผลกระทบทางสรีรวิทยา (IEC 60479-1):</span>
-                                <span id="mod1DangerBadge" class="px-2.5 py-0.5 rounded-full text-xs font-heading font-bold bg-red-500/20 text-red-400 border border-red-500/40">เสียชีวิตภายในไม่กี่วินาที</span>
+                                <span id="mod1DangerBadge" class="px-2.5 py-0.5 rounded-full text-xs font-heading font-bold bg-red-500/20 text-red-400 border border-red-500/40">อาจเสียชีวิตได้</span>
                             </div>
                             <p id="mod1PhysiologyDesc" class="text-sm sm:text-base font-medium text-white">
-                                เกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) หัวใจหยุดสูบฉีดเลือด เนื้อเยื่อและอวัยวะภายในไหม้เกรียม
+                                อาจเกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) หัวใจหยุดสูบฉีดเลือด เนื้อเยื่อและอวัยวะภายในไหม้เกรียม
                             </p>
                         </div>
                     </div>
@@ -458,7 +458,7 @@
                                 <tr>
                                     <td class="p-3 font-mono-tech font-bold text-red-400 whitespace-nowrap">&gt; 100 mA</td>
                                     <td class="p-3"><strong>หัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation)</strong> หัวใจหยุดสูบฉีดโลหิต ผิวหนังไหม้</td>
-                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-red-500/20 text-red-300 text-xs font-bold">เสียชีวิต</span></td>
+                                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-red-500/20 text-red-300 text-xs font-bold">อาจเสียชีวิตได้</span></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1360,8 +1360,8 @@
             } else {
                 valEl.className = "text-3xl sm:text-4xl font-mono-tech font-bold text-red-400";
                 badge.className = "px-2.5 py-0.5 rounded-full text-xs font-heading font-bold bg-red-500/20 text-red-400 border border-red-500/40";
-                badge.textContent = "เสียชีวิตภายในไม่กี่วินาที";
-                desc.textContent = "เกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) หัวใจหยุดสูบฉีดเลือด เนื้อเยื่อไหม้เกรียม";
+                badge.textContent = "อาจเสียชีวิตได้";
+                desc.textContent = "อาจเกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) หัวใจหยุดสูบฉีดเลือด เนื้อเยื่อไหม้เกรียม";
             }
         }
 
@@ -1830,7 +1830,7 @@
                 vTitle.innerHTML = `<i class="ph-fill ph-skull text-xl"></i> อันตรายถึงชีวิต! หัวใจเต้นพลิ้ว (${bodyCurrentMa.toFixed(1)} mA)`;
                 vBadge.className = "text-xs font-mono-tech px-2 py-0.5 rounded bg-red-500/30 text-red-200 font-bold";
                 vBadge.textContent = "MCB 16A ไม่ตัดวงจร!";
-                vDesc.innerHTML = `กระแสไฟฟ้าไหลผ่านร่างกายสูงถึง <span class="font-mono-tech font-bold">${bodyCurrentMa.toFixed(1)} mA</span> เกินจุดวิกฤต 30 mA ทำให้กะบังลมเป็นอัมพาตและหัวใจห้องล่างเต้นพลิ้ว (VF) เสียชีวิตภายในไม่กี่วินาที ขณะที่เบรกเกอร์ MCB 16A ไม่ตัดเพราะกระแสยังไม่ถึง 16,000 mA!`;
+                vDesc.innerHTML = `กระแสไฟฟ้าไหลผ่านร่างกายสูงถึง <span class="font-mono-tech font-bold">${bodyCurrentMa.toFixed(1)} mA</span> เกินจุดวิกฤต 30 mA อาจทำให้กะบังลมเป็นอัมพาต หัวใจห้องล่างเต้นพลิ้ว (VF) และเสียชีวิตได้ ขณะที่เบรกเกอร์ MCB 16A ไม่ตัดเพราะกระแสยังไม่ถึง 16,000 mA!`;
                 heartDot.setAttribute('fill', '#EF4444');
                 heartDot.className.baseVal = "animate-vfib";
                 animBody.setAttribute('stroke', '#EF4444');
@@ -1857,7 +1857,7 @@
                 options: [
                     "2.3 mA รู้สึกซ่าๆ เพียงเล็กน้อย",
                     "23 mA กล้ามเนื้อกระตุกแต่ยังปลอดภัย",
-                    "230 mA เกิดภาวะหัวใจห้องล่างเต้นพลิ้วและเสียชีวิตภายในไม่กี่วินาที",
+                    "230 mA อาจเกิดภาวะหัวใจห้องล่างเต้นพลิ้วและเสียชีวิตได้",
                     "2,300 mA เบรกเกอร์ MCB 16A จะตัดไฟทันที"
                 ],
                 answer: 2,
