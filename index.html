@@ -263,7 +263,7 @@
                                 <div id="case-ans-1" class="hidden mt-3 p-3.5 rounded-xl bg-slate-900 border border-amber-500/40 text-xs sm:text-sm text-slate-200 space-y-1.5">
                                     <div class="font-heading font-bold text-amber-400">เฉลยกลไกทางฟิสิกส์และวิศวกรรม:</div>
                                     <p>1. <strong>ไม่มีสายดิน (PE):</strong> โครงสแตนเลสจึงมีแรงดันไฟฟ้า <span class="font-mono-tech text-red-400">230 V</span> ค้างอยู่ตลอดเวลา</p>
-                                    <p>2. <strong>MCB 16A ไม่กันไฟดูดคน:</strong> ร่างกายนักเรียนที่เปียกฝนมีความต้านทานราว <span class="font-mono-tech text-amber-300">1,000 Ω</span> กระแสไหลผ่านตัวนักเรียน <span class="font-mono-tech text-red-400">I = 230/1000 = 0.23 A (230 mA)</span> ซึ่งทำให้หัวใจหยุดเต้นทันที แต่เบรกเกอร์ 16A จะตัดก็ต่อเมื่อกระแสเกิน <span class="font-mono-tech">16,000 mA</span> เท่านั้น! กรณีนี้ต้องติด <strong>RCD (30 mA)</strong> และ<strong>สายดิน</strong></p>
+                                    <p>2. <strong>MCB 16A ไม่กันไฟดูดคน:</strong> ร่างกายนักเรียนที่เปียกฝนมีความต้านทานราว <span class="font-mono-tech text-amber-300">1,000 Ω</span> กระแสไหลผ่านตัวนักเรียน <span class="font-mono-tech text-red-400">I = 230/1000 = 0.23 A (230 mA)</span> ซึ่งอาจทำให้หัวใจเต้นผิดจังหวะรุนแรงและเสียชีวิตได้ แต่เบรกเกอร์ 16A จะตัดก็ต่อเมื่อกระแสเกิน <span class="font-mono-tech">16,000 mA</span> เท่านั้น! กรณีนี้ต้องติด <strong>RCD (30 mA)</strong> และ<strong>สายดิน</strong></p>
                                 </div>
                             </div>
                         </div>
@@ -1861,7 +1861,7 @@
                     "2,300 mA เบรกเกอร์ MCB 16A จะตัดไฟทันที"
                 ],
                 answer: 2,
-                explanation: "คำนวณจาก I = V / R = 230 V / 1,000 Ω = 0.23 A หรือ 230 mA ซึ่งสูงกว่าเกณฑ์ 100 mA ทำให้เกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) เสียชีวิตทันที และกระแส 0.23 A ยังไม่ถึง 16 A ดังนั้น MCB 16A จึงไม่ตัด!"
+                explanation: "คำนวณจาก I = V / R = 230 V / 1,000 Ω = 0.23 A หรือ 230 mA ซึ่งสูงกว่าเกณฑ์ 100 mA อาจทำให้เกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) และเสียชีวิตได้ ส่วนกระแส 0.23 A ยังไม่ถึง 16 A ดังนั้น MCB 16A จึงไม่ตัด!"
             },
             {
                 q: "3. ตามมาตรฐานผลิตภัณฑ์อุตสาหกรรม มอก. 11-2553 รหัสสีของสายไฟฟ้าสำหรับระบบ 1 เฟส (สายมีไฟ L, สายนิวทรัล N, และสายดิน PE) ข้อใดถูกต้อง?",
