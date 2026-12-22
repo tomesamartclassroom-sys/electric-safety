@@ -1130,6 +1130,27 @@
                     </div>
                 </div>
 
+                <!-- ข้อมูลผู้เรียน (ต้องกรอกก่อนเริ่มทำข้อสอบ) -->
+                <div id="studentInfoCard" class="bg-slate-800 border border-slate-700 rounded-2xl p-5 shadow-lg space-y-3">
+                    <h3 class="font-heading font-bold text-sm sm:text-base text-amber-400">ข้อมูลผู้เรียน</h3>
+                    <p class="text-xs sm:text-sm text-slate-300">กรอกให้ครบก่อนเริ่มทำข้อสอบ ชื่อจะแสดงในหน้าสรุปผลที่ส่งครู และแก้ไม่ได้หลังตอบข้อแรก</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label for="studentName" class="block text-xs text-slate-300 mb-1">ชื่อ - นามสกุล</label>
+                            <input type="text" id="studentName" placeholder="เช่น สมชาย ใจดี" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-base focus:border-amber-400 outline-none disabled:opacity-70">
+                        </div>
+                        <div>
+                            <label for="studentClass" class="block text-xs text-slate-300 mb-1">ชั้น / ห้อง</label>
+                            <input type="text" id="studentClass" placeholder="เช่น ม.4/1" autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-base focus:border-amber-400 outline-none disabled:opacity-70">
+                        </div>
+                        <div>
+                            <label for="studentNo" class="block text-xs text-slate-300 mb-1">เลขที่</label>
+                            <input type="text" id="studentNo" placeholder="เช่น 12" autocomplete="off" inputmode="numeric" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-base focus:border-amber-400 outline-none disabled:opacity-70">
+                        </div>
+                    </div>
+                    <p id="studentInfoWarning" role="alert" class="hidden text-sm text-red-300">กรุณากรอกชื่อ ชั้น และเลขที่ให้ครบก่อนตอบข้อสอบ</p>
+                </div>
+
                 <!-- Quiz Certificate / Summary Card (Shown when all 10 answered) -->
                 <div id="quizSummaryBanner" class="hidden bg-gradient-to-br from-emerald-950/90 via-slate-900 to-slate-900 border-2 border-emerald-500 rounded-2xl p-6 text-center space-y-4 shadow-2xl">
                     <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 mx-auto">
@@ -1139,6 +1160,11 @@
                         <span class="text-xs font-mono-tech uppercase tracking-widest text-emerald-400">Electrical Safety Assessment Completed</span>
                         <h3 class="text-2xl font-heading font-bold text-white">สรุปผลการทดสอบความรู้ความปลอดภัยทางไฟฟ้า</h3>
                         <p id="quizFinalComment" class="text-sm text-slate-300">คุณทำแบบทดสอบครบทั้ง 10 ข้อเรียบร้อยแล้ว สามารถแคปหน้าจอนี้เพื่อส่งผลการเรียนให้คุณครูได้ทันที</p>
+                    </div>
+                    <div class="space-y-1">
+                        <div id="resultName" class="text-lg font-heading font-bold text-amber-300 break-words"></div>
+                        <div id="resultClassNo" class="text-sm text-white"></div>
+                        <div id="resultTime" class="text-xs text-slate-400"></div>
                     </div>
                     <div class="inline-block bg-slate-950/90 border border-slate-700 px-6 py-3 rounded-2xl">
                         <div class="text-xs text-slate-400 font-heading">คะแนนที่ได้</div>
@@ -1842,7 +1868,7 @@
         // ==========================================
         const quizQuestions = [
             {
-                q: "1. ข้อใดกล่าวถูกต้องที่สุดตามหลักวิศวกรรมไฟฟ้าเกี่ยวกับสาเหตุที่ทำให้มนุษย์เสียชีวิตเมื่อถูกไฟฟ้าดูด?",
+                q: "ข้อใดกล่าวถูกต้องที่สุดตามหลักวิศวกรรมไฟฟ้าเกี่ยวกับสาเหตุที่ทำให้มนุษย์เสียชีวิตเมื่อถูกไฟฟ้าดูด?",
                 options: [
                     "แรงดันไฟฟ้า (Voltage) ยิ่งสูงจะทำลายเซลล์ผิวหนังโดยไม่ขึ้นกับความต้านทานของร่างกาย",
                     "ปริมาณกระแสไฟฟ้า (Current: mA) ที่ไหลผ่านหัวใจและระยะเวลาที่สัมผัส ซึ่งแปรผกผันกับความต้านทานของร่างกายตามกฎของโอห์ม (I = V/R)",
@@ -1853,7 +1879,7 @@
                 explanation: "ตามกฎของโอห์ม (I = V/R) และมาตรฐาน IEC 60479-1 ปริมาณกระแสไฟฟ้า (mA) ที่ไหลผ่านร่างกายและเวลาที่สัมผัสคือตัวแปรหลักที่ทำให้เกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation)"
             },
             {
-                q: "2. ถ้านักเรียนกำลังตัวเปียกน้ำ (ความต้านทานร่างกายลดลงเหลือ 1,000 Ω) แล้วเผลอสัมผัสโครงโลหะของเครื่องทำน้ำอุ่นที่มีไฟรั่ว 230 V โดยไม่มีสายดิน จะมีกระแสไฟฟ้าไหลผ่านร่างกายกี่มิลลิแอมแปร์ (mA) และส่งผลอย่างไร?",
+                q: "ถ้านักเรียนกำลังตัวเปียกน้ำ (ความต้านทานร่างกายลดลงเหลือ 1,000 Ω) แล้วเผลอสัมผัสโครงโลหะของเครื่องทำน้ำอุ่นที่มีไฟรั่ว 230 V โดยไม่มีสายดิน จะมีกระแสไฟฟ้าไหลผ่านร่างกายกี่มิลลิแอมแปร์ (mA) และส่งผลอย่างไร?",
                 options: [
                     "2.3 mA รู้สึกซ่าๆ เพียงเล็กน้อย",
                     "23 mA กล้ามเนื้อกระตุกแต่ยังปลอดภัย",
@@ -1864,7 +1890,7 @@
                 explanation: "คำนวณจาก I = V / R = 230 V / 1,000 Ω = 0.23 A หรือ 230 mA ซึ่งสูงกว่าเกณฑ์ 100 mA อาจทำให้เกิดภาวะหัวใจห้องล่างเต้นพลิ้ว (Ventricular Fibrillation) และเสียชีวิตได้ ส่วนกระแส 0.23 A ยังไม่ถึง 16 A ดังนั้น MCB 16A จึงไม่ตัด!"
             },
             {
-                q: "3. ตามมาตรฐานผลิตภัณฑ์อุตสาหกรรม มอก. 11-2553 รหัสสีของสายไฟฟ้าสำหรับระบบ 1 เฟส (สายมีไฟ L, สายนิวทรัล N, และสายดิน PE) ข้อใดถูกต้อง?",
+                q: "ตามมาตรฐานผลิตภัณฑ์อุตสาหกรรม มอก. 11-2553 รหัสสีของสายไฟฟ้าสำหรับระบบ 1 เฟส (สายมีไฟ L, สายนิวทรัล N, และสายดิน PE) ข้อใดถูกต้อง?",
                 options: [
                     "L = สีดำ, N = สีเทา, PE = สีเขียว",
                     "L = สีน้ำตาล, N = สีฟ้า, PE = สีเขียวแถบเหลือง",
@@ -1875,7 +1901,7 @@
                 explanation: "มาตรฐาน มอก. 11-2553 (อ้างอิง IEC) กำหนดให้ สายมีไฟ (Line - L) ใช้ฉนวนสีน้ำตาล, สายนิวทรัล (Neutral - N) ใช้ฉนวนสีฟ้า, และสายดิน (PE) ใช้ฉนวนสีเขียวแถบเหลือง"
             },
             {
-                q: "4. เพราะเหตุใดเซอร์กิตเบรกเกอร์ย่อยธรรมดา (MCB) พิกัด 16 A จึงไม่สามารถช่วยชีวิตเมื่อมีคนถูกไฟดูดได้?",
+                q: "เพราะเหตุใดเซอร์กิตเบรกเกอร์ย่อยธรรมดา (MCB) พิกัด 16 A จึงไม่สามารถช่วยชีวิตเมื่อมีคนถูกไฟดูดได้?",
                 options: [
                     "เพราะ MCB ทำงานเฉพาะกับไฟฟ้ากระแสตรง (DC) เท่านั้น",
                     "เพราะ MCB จะตัดวงจรเมื่อกระแสไหลเกิน 16 A (16,000 mA) แต่กระแสที่ดูดคนเสียชีวิตใช้เพียง 30 – 100 mA เท่านั้น",
@@ -1886,7 +1912,7 @@
                 explanation: "MCB (Miniature Circuit Breaker) ออกแบบมาเพื่อป้องกันสายไฟไหม้จากกระแสไหลเกิน (Overload) หรือไฟฟ้าลัดวงจร (Short Circuit) ที่ระดับหลายแอมแปร์ จึงไม่รับรู้กระแสไฟรั่วผ่านตัวคนระดับมิลลิแอมแปร์"
             },
             {
-                q: "5. อุปกรณ์ป้องกันชนิดใดที่ออกแบบมาเพื่อป้องกันอันตรายจากไฟดูดมนุษย์โดยตรง และมีเกณฑ์การตัดวงจรตามมาตรฐานอย่างไร?",
+                q: "อุปกรณ์ป้องกันชนิดใดที่ออกแบบมาเพื่อป้องกันอันตรายจากไฟดูดมนุษย์โดยตรง และมีเกณฑ์การตัดวงจรตามมาตรฐานอย่างไร?",
                 options: [
                     "ฟิวส์กระเบื้อง ตัดวงจรเมื่อกระแสเกิน 30 A",
                     "เครื่องตัดไฟรั่ว (RCD / RCBO / ELCB) พิกัด 30 mA ตัดวงจรภายในไม่เกิน 0.3 วินาทีเมื่อกระแสรั่วถึง 30 mA",
@@ -1897,7 +1923,7 @@
                 explanation: "เครื่องตัดไฟรั่ว (RCD/RCBO) ตรวจจับผลต่างของกระแสสาย L และ N รุ่นพิกัด 30 mA แบบทั่วไปต้องตัดวงจรภายในไม่เกิน 0.3 วินาทีเมื่อกระแสรั่วถึง 30 mA และไม่เกิน 0.04 วินาทีเมื่อกระแสรั่วถึง 150 mA (IEC 61008-1 / IEC 61009-1)"
             },
             {
-                q: "6. ตามมาตรฐานการติดตั้งทางไฟฟ้าสำหรับประเทศไทย (วสท.) ค่าความต้านทานการต่อลงดินของหลักดินต้องมีค่าไม่เกินเท่าใด และทำไมกระแสไฟรั่วจึงเลือกไหลลงสายดินแทนที่จะไหลผ่านคน?",
+                q: "ตามมาตรฐานการติดตั้งทางไฟฟ้าสำหรับประเทศไทย (วสท.) ค่าความต้านทานการต่อลงดินของหลักดินต้องมีค่าไม่เกินเท่าใด และทำไมกระแสไฟรั่วจึงเลือกไหลลงสายดินแทนที่จะไหลผ่านคน?",
                 options: [
                     "ไม่เกิน 5 โอห์ม (Ω) เพราะสายดินมีความต้านทานต่ำกว่าร่างกายมนุษย์มาก กระแสจึงไหลผ่านทางที่มีความต้านทานต่ำกว่า",
                     "ไม่เกิน 500 โอห์ม (Ω) เพื่อเก็บประจุไฟฟ้าไว้ในดิน",
@@ -1908,7 +1934,7 @@
                 explanation: "มาตรฐาน วสท. กำหนดให้ความต้านทานการต่อลงดินต้องไม่เกิน 5 Ω ซึ่งต่ำกว่าความต้านทานของร่างกายมนุษย์ (500 - 100,000 Ω) หลายร้อยเท่า กระแสไฟฟ้ารั่วจึงไหลลงสู่ดินเกือบทั้งหมด"
             },
             {
-                q: "7. เมื่อใช้ไขควงเช็คไฟ (Test Lamp) แตะที่สาย Line (230 V) เพราะเหตุใดกระแสไฟฟ้าที่ไหลผ่านไขควงเช็คไฟเข้าสู่นิ้วมือของเราจึงไม่ทำอันตรายต่อร่างกาย?",
+                q: "เมื่อใช้ไขควงเช็คไฟ (Test Lamp) แตะที่สาย Line (230 V) เพราะเหตุใดกระแสไฟฟ้าที่ไหลผ่านไขควงเช็คไฟเข้าสู่นิ้วมือของเราจึงไม่ทำอันตรายต่อร่างกาย?",
                 options: [
                     "เพราะหลอดนีออนดูดกลืนแรงดันไฟฟ้าไว้ทั้งหมด",
                     "เพราะด้ามจับเป็นพลาสติกจึงไม่มีกระแสไฟฟ้าไหลผ่านตัวเราเลย",
@@ -1919,7 +1945,7 @@
                 explanation: "ภายในไขควงเช็คไฟจะมีตัวต้านทานค่าสูงตั้งแต่ 1 MΩ (1,000,000 Ω) ขึ้นไป ทำให้กระแสที่ไหลผ่านนิ้วมือลงดินมีค่าต่ำมาก (ประมาณ 0.2 mA) ซึ่งปลอดภัยต่อมนุษย์แต่เพียงพอให้หลอดนีออนเรืองแสง"
             },
             {
-                q: "8. ทำไมในการซ่อมขั้วหลอดไฟเพดาน จึงมีกฎเหล็กว่า 'ห้ามปิดเฉพาะสวิตช์ไฟที่ผนัง แต่ต้องสับเบรกเกอร์วงจรย่อยหรือเมนเบรกเกอร์ลงเสมอ'?",
+                q: "ทำไมในการซ่อมขั้วหลอดไฟเพดาน จึงมีกฎเหล็กว่า 'ห้ามปิดเฉพาะสวิตช์ไฟที่ผนัง แต่ต้องสับเบรกเกอร์วงจรย่อยหรือเมนเบรกเกอร์ลงเสมอ'?",
                 options: [
                     "เพราะสวิตช์ไฟที่ผนังอาจถูกช่างต่อผิดมาตรฐานโดยไปตัดที่สาย Neutral (N) ทำให้สาย Line (L) ยังมีแรงดัน 230 V ค้างอยู่ที่ขั้วหลอดไฟแม้หลอดจะดับแล้ว",
                     "เพื่อช่วยยืดอายุการใช้งานของสวิตช์ไฟ",
@@ -1930,7 +1956,7 @@
                 explanation: "ในอาคารหลายแห่ง ช่างเดินสายไฟผิดโดยนำสวิตช์ไปตัดที่สาย N แทนสาย L เมื่อปิดสวิตช์หลอดไฟจึงดับเพราะไม่ครบวงจร แต่สาย L ยังแช่ไฟ 230 V รออยู่ที่ขั้วหลอดไฟพร้อมดูดผู้ซ่อมได้ทันที"
             },
             {
-                q: "9. หลักการ 'ทดสอบเครื่องมือวัด -> วัดที่จุดปฏิบัติงานจริง -> ทดสอบเครื่องมือวัดซ้ำอีกครั้ง' (Test-Before-Touch) มีวัตถุประสงค์เพื่ออะไร?",
+                q: "หลักการ 'ทดสอบเครื่องมือวัด -> วัดที่จุดปฏิบัติงานจริง -> ทดสอบเครื่องมือวัดซ้ำอีกครั้ง' (Test-Before-Touch) มีวัตถุประสงค์เพื่ออะไร?",
                 options: [
                     "เพื่อเป็นการกระตุ้นแบตเตอรี่ของมัลติมิเตอร์",
                     "เพื่อยืนยันว่าไขควงเช็คไฟหรือมัลติมิเตอร์ไม่ได้ชำรุดเสียหายในขณะที่เรากำลังวัดตรวจสอบว่าสายไฟไม่มีไฟแล้ว",
@@ -1941,7 +1967,7 @@
                 explanation: "หากไขควงเช็คไฟหรือมัลติมิเตอร์เสีย หลอดไฟจะไม่ติดเมื่อนำไปแตะสายที่มีไฟ ทำให้ช่างเข้าใจผิดว่าตัดไฟแล้ว การนำไปวัดกับแหล่งที่ทราบแน่ชัดว่ามีไฟทั้งก่อนและหลังวัดจริงจึงช่วยป้องกันความผิดพลาดนี้"
             },
             {
-                q: "10. เมื่อพบเพื่อนถูกกระแสไฟฟ้าดูดหมดสติและหยุดหายใจ หลังจากตัดกระแสไฟฟ้าและแยกเพื่อนออกมาอย่างปลอดภัยแล้ว ขั้นตอนการกู้ชีพข้อใดถูกต้องที่สุด?",
+                q: "เมื่อพบเพื่อนถูกกระแสไฟฟ้าดูดหมดสติและหยุดหายใจ หลังจากตัดกระแสไฟฟ้าและแยกเพื่อนออกมาอย่างปลอดภัยแล้ว ขั้นตอนการกู้ชีพข้อใดถูกต้องที่สุด?",
                 options: [
                     "อุ้มเพื่อนพาดบ่าแล้ววิ่งรอบสนามเพื่อให้ปอดขยายตัว",
                     "โทรแจ้ง 1669 ทันที จากนั้นทำ CPR กดหน้าอกลึก 5-6 ซม. ที่ความเร็ว 100-120 ครั้ง/นาที ควบคู่กับการใช้เครื่องกระตุกหัวใจไฟฟ้าอัตโนมัติ (AED)",
@@ -1954,6 +1980,48 @@
         ];
 
         let userQuizAnswers = new Array(quizQuestions.length).fill(null);
+        let quizFinishedAt = '';
+
+        // สลับลำดับข้อและตัวเลือกทุกครั้งที่เริ่มทำใหม่
+        // เฉลยกระจายเท่า ๆ กัน: 10 ข้อ ตำแหน่งเดียวกัน (เช่น ข้อ ข) เป็นเฉลยได้ไม่เกิน 3 ข้อ
+        function shuffleList(list) {
+            for (let i = list.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [list[i], list[j]] = [list[j], list[i]];
+            }
+            return list;
+        }
+
+        function shuffleQuiz() {
+            shuffleList(quizQuestions);
+            let positions = [];
+            while (positions.length < quizQuestions.length) positions = positions.concat(shuffleList([0, 1, 2, 3]));
+            positions = shuffleList(positions.slice(0, quizQuestions.length));
+            quizQuestions.forEach((item, i) => {
+                const right = item.options[item.answer];
+                const options = shuffleList(item.options.filter((_, k) => k !== item.answer));
+                options.splice(positions[i], 0, right);
+                item.options = options;
+                item.answer = positions[i];
+            });
+        }
+
+        // ข้อมูลผู้เรียน: อยู่บนหน้าจอเท่านั้น ไม่ส่งและไม่บันทึกไว้ที่ใด
+        const studentFieldIds = ['studentName', 'studentClass', 'studentNo'];
+
+        function studentInfoReady() {
+            const empty = studentFieldIds.map(id => document.getElementById(id)).find(el => !el.value.trim());
+            document.getElementById('studentInfoWarning').classList.toggle('hidden', !empty);
+            if (empty) {
+                empty.focus({ preventScroll: true });
+                document.getElementById('studentInfoCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return !empty;
+        }
+
+        function lockStudentInfo(locked) {
+            studentFieldIds.forEach(id => { document.getElementById(id).disabled = locked; });
+        }
 
         function renderQuiz() {
             const container = document.getElementById('quizQuestionsContainer');
@@ -2007,7 +2075,7 @@
                 ` : '';
 
                 card.innerHTML = `
-                    <h4 class="font-heading font-bold text-sm sm:text-base text-white leading-snug">${item.q}</h4>
+                    <h4 class="font-heading font-bold text-sm sm:text-base text-white leading-snug">${qIdx + 1}. ${item.q}</h4>
                     <div class="space-y-2">${optionsHtml}</div>
                     ${explanationHtml}
                 `;
@@ -2020,6 +2088,10 @@
             if (answeredCount === quizQuestions.length) {
                 summaryBanner.classList.remove('hidden');
                 const pct = Math.round((score / quizQuestions.length) * 100);
+                const val = id => document.getElementById(id).value.trim();
+                document.getElementById('resultName').textContent = val('studentName');
+                document.getElementById('resultClassNo').textContent = `ชั้น ${val('studentClass')} เลขที่ ${val('studentNo')}`;
+                document.getElementById('resultTime').textContent = quizFinishedAt;
                 document.getElementById('quizFinalScoreDisplay').textContent = `${score} / ${quizQuestions.length} (${pct}%)`;
             } else {
                 summaryBanner.classList.add('hidden');
@@ -2028,12 +2100,19 @@
 
         function answerQuiz(qIdx, oIdx) {
             if (userQuizAnswers[qIdx] !== null) return;
+            if (!studentInfoReady()) return;
+            lockStudentInfo(true);
             userQuizAnswers[qIdx] = oIdx;
+            const finished = !userQuizAnswers.includes(null);
+            if (finished) quizFinishedAt = new Date().toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' });
             renderQuiz();
+            if (finished) document.getElementById('quizSummaryBanner').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
         function resetQuiz() {
             userQuizAnswers = new Array(quizQuestions.length).fill(null);
+            lockStudentInfo(false);
+            shuffleQuiz();
             renderQuiz();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -2045,6 +2124,7 @@
             updateTesterSim('wire', 'L');
             renderRescueScenario();
             updateVirtualLab();
+            shuffleQuiz();
             renderQuiz();
         };
     </script>
